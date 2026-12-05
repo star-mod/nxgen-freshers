@@ -1,0 +1,22 @@
+# Backend service
+
+FastAPI service for the NXGENVARSITY × PRERANA event portal.
+
+## Local setup
+
+1. Install Python 3.11+ and PostgreSQL, or Docker Desktop.
+2. Copy `.env.example` to `.env`; replace `JWT_SECRET_KEY` and `QR_TOKEN_PEPPER` with separate random secrets. Set SMTP values to enable account and event email.
+3. Create the `nxgenvarsity` PostgreSQL database. With Docker Compose, the API container must use `postgresql+psycopg://postgres:postgres@db:5432/nxgenvarsity` as `DATABASE_URL`.
+4. Create a virtual environment, install `requirements.txt`, then run `uvicorn app.main:app --reload`.
+5. Create the first administrator with `python -m app.bootstrap_admin --name "Portal Admin" --email admin@example.com` and enter a password when prompted.
+6. Open `/docs` for Swagger UI or `/health` for the health check.
+
+Development currently creates tables at startup. Generate the initial migration with `alembic revision --autogenerate -m "initial schema"`, apply it with `alembic upgrade head`, then set `ENVIRONMENT=production` to disable automatic schema creation.
+
+## Current API scope
+
+Student signup/login/profile, email verification and password reset endpoints, public published events and admin event CRUD, RSVP with FIFO waitlist/cancellation, ticket QR/check-in, attendee feedback, certificate issuing/download/verification, analytics, notification log and CSV exports. SMTP-backed account, registration and waitlist emails plus one-day event reminders and attendee feedback requests are implemented. Run `python -m app.run_automations` hourly from a scheduler for reminders and feedback requests. Email verification is optional in local development; production configuration requires it and blocks RSVP until verified. Event-change messages remain to be implemented. See root `docs/` for the full product contract.
+
+## Current defaults
+
+Events require timezone-aware timestamps. When capacity is reached, RSVPs enter a FIFO waitlist and are promoted on cancellation. Feedback and certificates are limited to checked-in attendees. Local development does not require email verification; production requires email verification and SMTP configuration.

@@ -1,0 +1,45 @@
+import smtplib
+from datetime import datetime, timezone
+from email.message import EmailMessage
+
+from app.config import settings
+from app.database import SessionLocal
+from app.models import Notification
+
+
+def deliver_email(notification_id, recipient: str, subject: str, body: str):
+    with SessionLocal() as db:
+        notification = db.get(Notification, notification_id)
+        if not notification:
+            return
+        if not all((settings.smtp_host, settings.email_from)):
+            notification.delivery_status = "skipped"
+            notification.failure_reason = "Email provider is not configured"
+            db.commit()
+            return
+        message = EmailMessage()
+        message["From"] = settings.email_from
+        message["To"] = recipient
+        message["Subject"] = subject
+        message.set_content(body)
+        try:
+            with smtplib.SMTP(settings.smtp_host, settings.smtp_port, timeout=15) as smtp:
+                smtp.starttls()
+                if settings.smtp_username:
+                    smtp.login(settings.smtp_username, settings.smtp_password or "")
+                smtp.send_message(message)
+            notification.delivery_status = "sent"
+            notification.sent_at = datetime.now(timezone.utc)
+        except Exception:
+            notification.delivery_status = "failed"
+            notification.failure_reason = "SMTP delivery failed"
+        db.commit()
+
+
+def queue_email(background_tasks, db, *, student_id, event_id, recipient: str, notification_type: str, subject: str, body: str):
+    notification = Notification(student_id=student_id, event_id=event_id, type=notification_type, channel="email", delivery_status="pending")
+    db.add(notification)
+    db.commit()
+    db.refresh(notification)
+    background_tasks.add_task(deliver_email, notification.id, recipient, subject, body)
+    return notification

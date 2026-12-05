@@ -12,6 +12,7 @@ Suggested PostgreSQL relational model. Adjust exact column names/types while pre
 - **Feedback:** id, student_id (FK), event_id (FK), rating, comments, optional structured answers, submitted_at. Unique (student_id,event_id); constrain rating (for example 1?5).
 - **Certificate:** id, student_id (FK), event_id (FK), file URL/storage key, unique unguessable verification_id, issued_at, status. Unique student/event unless multiple certificate types are supported.
 - **Notification:** id, optional student_id/event_id FKs, type, channel, delivery_status, provider_message_id, sent_at, created_at, sanitized failure_reason.
+- **AccountToken:** id, student_id (FK), purpose (email verification or password reset), unique token hash, expiry, use time and creation time. Raw action tokens are sent to the student and are never stored in the database.
 
 ## Relationships
 

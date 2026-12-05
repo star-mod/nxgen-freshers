@@ -12,7 +12,7 @@ Implement student signup, login, email verification, password recovery and profi
 
 ### Events
 
-Admin-authorized create, edit, delete and publish/unpublish operations. Provide upcoming listing, detail, search and filters. Events include title, description, category, poster, start/end, venue, organizer, capacity, deadline, eligibility and status.
+Admin-authorized create, edit, delete and publish/unpublish operations. Provide upcoming listing, detail, search and filters. Events include title, description, category, poster, start/end, venue, organizer, capacity, deadline, eligibility, optional target college list and status.
 
 ### RSVP and capacity
 

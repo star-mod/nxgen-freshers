@@ -28,6 +28,7 @@ This is a coordination draft. Confirm paths, field names, status codes and respo
 | GET | /registrations/me | Own registrations | Student |
 | DELETE | /registrations/{id} | Cancel if permitted | Owner/admin |
 | GET | /registrations/{id}/ticket | Ticket payload/image | Owner/admin |
+| GET | /registrations/{id}/ticket/qr.png | Fresh QR ticket image | Owner |
 | POST | /attendance/check-in | Validate QR/check in | Coordinator/admin |
 | POST | /events/{id}/feedback | Submit feedback | Attended student |
 | GET | /certificates/me | Own certificates | Student |
@@ -38,7 +39,7 @@ This is a coordination draft. Confirm paths, field names, status codes and respo
 ## Example RSVP response (proposed)
 
 ```json
-{"registration_id":"reg_123","event_id":"evt_456","status":"confirmed","registered_at":"2026-12-05T12:00:00+05:30","ticket_available":true,"waitlist_position":null}
+{"registration_id":"reg_123","event_id":"evt_456","status":"confirmed","registered_at":"2026-12-05T12:00:00+05:30","ticket_available":true,"waitlist_position":null,"qr_token":"opaque-one-time-token"}
 ```
 
 ## Example event card (proposed)
@@ -50,3 +51,5 @@ This is a coordination draft. Confirm paths, field names, status codes and respo
 ## Frontend behavior
 
 Centralize Axios configuration, auth headers and error normalization. On 401, clear session and route to login; on 403, explain access denial. Show business states such as full, closed and duplicate registration. Keep mocks behind the same service interfaces as live calls. Backend seat counts/statuses are authoritative.
+
+Event listing accepts `q`, `category`, `college`, `starts_after`, `starts_before`, `limit` and `offset`. Events may have `target_colleges`; an unset list means open to all colleges. Error responses use `{ "detail": ..., "code": ... }`.

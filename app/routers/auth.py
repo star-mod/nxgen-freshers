@@ -1,0 +1,92 @@
+from datetime import datetime, timedelta, timezone
+
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, status
+from sqlalchemy.orm import Session
+
+from app.database import get_db
+from app.models import AccountToken, Admin, Student
+from app.schemas import ForgotPasswordRequest, LoginRequest, ResetPasswordRequest, StudentCreate, StudentRead, TokenResponse, VerifyEmailRequest
+from app.security import create_access_token, hash_action_token, hash_password, verify_password
+from app.services.email import queue_email
+import secrets
+
+from app.config import settings
+router = APIRouter(prefix="/auth", tags=["auth"])
+
+
+@router.post("/register", response_model=StudentRead, status_code=201)
+def register(data: StudentCreate, background_tasks: BackgroundTasks, db: Session = Depends(get_db)):
+    email = data.email.lower()
+    if db.query(Student).filter(Student.email == email).first():
+        raise HTTPException(409, "Email is already registered", headers={"X-Error-Code": "EMAIL_EXISTS"})
+    if data.usn and db.query(Student).filter(Student.usn == data.usn).first():
+        raise HTTPException(409, "USN is already registered", headers={"X-Error-Code": "USN_EXISTS"})
+    student_data = data.model_dump(exclude={"password"})
+    student_data["email"] = email
+    student = Student(**student_data, password_hash=hash_password(data.password))
+    db.add(student)
+    db.commit()
+    db.refresh(student)
+    raw_token = secrets.token_urlsafe(32)
+    db.add(AccountToken(student_id=student.id, purpose="verify_email", token_hash=hash_action_token(raw_token), expires_at=datetime.now(timezone.utc) + timedelta(hours=24)))
+    db.commit()
+    link = f"{settings.frontend_url.rstrip('/')}/verify-email?token={raw_token}"
+    queue_email(background_tasks, db, student_id=student.id, event_id=None, recipient=student.email,
+                notification_type="account_verification", subject="Verify your student account",
+                body=f"Hi {student.full_name}, verify your account within 24 hours: {link}")
+    return student
+
+
+@router.post("/login", response_model=TokenResponse)
+def login(data: LoginRequest, db: Session = Depends(get_db)):
+    email = data.email.lower()
+    user = db.query(Student).filter(Student.email == email).first()
+    if user and verify_password(data.password, user.password_hash) and user.is_active:
+        return TokenResponse(access_token=create_access_token(str(user.id), "student"), role="student")
+    admin = db.query(Admin).filter(Admin.email == email).first()
+    if admin and verify_password(data.password, admin.password_hash) and admin.is_active:
+        return TokenResponse(access_token=create_access_token(str(admin.id), admin.role.value), role=admin.role.value)
+    raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Incorrect email or password")
+
+
+@router.post("/logout")
+def logout():
+    # JWT access tokens expire naturally; clients must discard the token on logout.
+    return {"message": "Logged out. Discard the access token on the client."}
+
+
+@router.post("/verify-email")
+def verify_email(data: VerifyEmailRequest, db: Session = Depends(get_db)):
+    record = db.query(AccountToken).filter_by(token_hash=hash_action_token(data.token), purpose="verify_email", used_at=None).first()
+    if not record or record.expires_at <= datetime.now(timezone.utc):
+        raise HTTPException(400, "Verification link is invalid or expired")
+    student = db.get(Student, record.student_id)
+    record.used_at = datetime.now(timezone.utc)
+    student.email_verified_at = record.used_at
+    db.commit()
+    return {"verified": True}
+
+
+@router.post("/forgot-password")
+def forgot_password(data: ForgotPasswordRequest, background_tasks: BackgroundTasks, db: Session = Depends(get_db)):
+    student = db.query(Student).filter_by(email=data.email.lower()).first()
+    if student:
+        raw_token = secrets.token_urlsafe(32)
+        db.add(AccountToken(student_id=student.id, purpose="reset_password", token_hash=hash_action_token(raw_token), expires_at=datetime.now(timezone.utc) + timedelta(hours=1)))
+        db.commit()
+        link = f"{settings.frontend_url.rstrip('/')}/reset-password?token={raw_token}"
+        queue_email(background_tasks, db, student_id=student.id, event_id=None, recipient=student.email,
+                    notification_type="password_reset", subject="Reset your password", body=f"Reset your password within one hour: {link}")
+    return {"message": "If an account exists for that email, password reset instructions will be sent."}
+
+
+@router.post("/reset-password")
+def reset_password(data: ResetPasswordRequest, db: Session = Depends(get_db)):
+    record = db.query(AccountToken).filter_by(token_hash=hash_action_token(data.token), purpose="reset_password", used_at=None).first()
+    if not record or record.expires_at <= datetime.now(timezone.utc):
+        raise HTTPException(400, "Reset link is invalid or expired")
+    student = db.get(Student, record.student_id)
+    student.password_hash = hash_password(data.new_password)
+    record.used_at = datetime.now(timezone.utc)
+    db.commit()
+    return {"reset": True}
