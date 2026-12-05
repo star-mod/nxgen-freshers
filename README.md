@@ -9,8 +9,6 @@ Campus events portal for student event discovery, RSVP, QR attendance, feedback 
 - `migrations/` — Alembic database migrations.
 - `backend/README.md` — backend setup and current implementation status.
 
-## Getting started
-
 ## Local development
 
 1. Copy `.env.example` to `.env` in the repository root.
