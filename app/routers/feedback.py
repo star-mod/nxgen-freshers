@@ -11,6 +11,13 @@ from app.schemas import FeedbackCreate, FeedbackRead
 router = APIRouter(tags=["feedback"])
 
 
+@router.get("/feedback/me")
+def mine(student: Student = Depends(require_student), db: Session = Depends(get_db)):
+    rows = db.query(Feedback).filter_by(student_id=student.id).order_by(Feedback.submitted_at.desc()).all()
+    return [{"id": row.id, "event_id": row.event_id, "rating": row.rating, "relevance": row.relevance,
+             "comments": row.comments, "submitted_at": row.submitted_at} for row in rows]
+
+
 @router.post("/events/{event_id}/feedback", response_model=FeedbackRead, status_code=201)
 def submit(event_id: uuid.UUID, data: FeedbackCreate, student: Student = Depends(require_student), db: Session = Depends(get_db)):
     reg = db.query(Registration).filter_by(event_id=event_id, student_id=student.id).first()

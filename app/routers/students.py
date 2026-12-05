@@ -18,7 +18,9 @@ def me(user: Student = Depends(require_student)):
 @router.patch("/me", response_model=StudentRead)
 def update_profile(data: ProfileUpdate, user: Student = Depends(require_student), db: Session = Depends(get_db)):
     for key, value in data.model_dump(exclude_unset=True).items():
-        if value is not None or key != "usn":
+        if isinstance(value, str) and not value.strip() and key in {"phone", "usn", "branch", "academic_year"}:
+            value = None
+        if value is not None or key in {"phone", "usn", "branch", "academic_year"}:
             setattr(user, key, value.lower() if key == "usn" and value else value)
     try:
         db.commit()

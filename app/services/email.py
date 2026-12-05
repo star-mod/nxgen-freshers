@@ -1,4 +1,5 @@
 import smtplib
+import re
 from datetime import datetime, timezone
 from email.message import EmailMessage
 
@@ -37,7 +38,9 @@ def deliver_email(notification_id, recipient: str, subject: str, body: str):
 
 
 def queue_email(background_tasks, db, *, student_id, event_id, recipient: str, notification_type: str, subject: str, body: str):
-    notification = Notification(student_id=student_id, event_id=event_id, type=notification_type, channel="email", delivery_status="pending")
+    safe_body = re.sub(r"([?&]token=)[^&\s]+", r"\1[redacted]", body)
+    notification = Notification(student_id=student_id, event_id=event_id, type=notification_type, title=subject,
+                                message=safe_body, channel="email", delivery_status="pending")
     db.add(notification)
     db.commit()
     db.refresh(notification)

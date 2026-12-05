@@ -1,10 +1,11 @@
-# API Integration Contract (Proposed)
+# API Integration Contract
 
-This is a coordination draft. Confirm paths, field names, status codes and response envelopes with the backend developer before treating it as final.
+This contract is implemented by the FastAPI backend and consumed by the React service layer. Update both this file and the implementation when changing a route or response shape.
 
 ## Conventions
 
 - Frontend base URL comes from VITE_API_URL; local default: http://localhost:8000.
+- Set VITE_USE_MOCKS=false in the root `.env` to use FastAPI instead of demo data.
 - JSON bodies use application/json; exports may return text/csv or application/pdf.
 - Use ISO 8601 timestamps with offsets and document event timezone.
 - Use a consistent error shape, e.g. {"detail":"Registration is closed","code":"REGISTRATION_CLOSED"}.
@@ -35,14 +36,23 @@ This is a coordination draft. Confirm paths, field names, status codes and respo
 | GET | /certificates/{verification_id}/verify | Verify certificate | Public/minimal |
 | GET/POST/PATCH/DELETE | /admin/events... | Manage events | Admin |
 | GET | /admin/analytics | Dashboard metrics | Admin |
+| GET | /admin/registrations | Admin registration list | Admin |
+| GET | /admin/feedback | Feedback report | Admin |
+| GET | /admin/certificates | Certificate list | Admin |
+| POST | /admin/certificates/issue | Issue certificate for attended registration | Admin |
+| POST | /admin/notifications | Broadcast an announcement | Admin |
 
-## Example RSVP response (proposed)
+## RSVP response
 
 ```json
 {"registration_id":"reg_123","event_id":"evt_456","status":"confirmed","registered_at":"2026-12-05T12:00:00+05:30","ticket_available":true,"waitlist_position":null,"qr_token":"opaque-one-time-token"}
 ```
 
-## Example event card (proposed)
+Login and registration return `{ "access_token", "token_type", "role", "user" }`. RSVP accepts `{ "intake_responses": { ... } }`. Check-in accepts `{ "qr_token": "..." }`; an event ID is optional because the token resolves to its event. Feedback accepts `rating`, `relevance` and `comments`.
+
+The RSVP token is returned at registration. Fetching the ticket JSON or QR image rotates the token, making previous QR codes invalid. The client should display the newest ticket without caching it.
+
+## Event card response
 
 ```json
 {"id":"evt_456","title":"Design Thinking Workshop","category":"workshop","starts_at":"2027-01-15T10:00:00+05:30","venue":"Main Auditorium","poster_url":"https://example.invalid/poster.jpg","capacity":120,"seats_remaining":18,"registration_deadline":"2027-01-12T23:59:00+05:30","status":"published"}

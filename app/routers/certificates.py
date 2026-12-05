@@ -68,7 +68,9 @@ def issue(event_id: uuid.UUID, background_tasks: BackgroundTasks, admin=Depends(
 @router.get("/me")
 def mine(student: Student = Depends(require_student), db: Session = Depends(get_db)):
     rows = db.query(Certificate).filter_by(student_id=student.id).all()
-    return [{"id": row.id, "event_id": row.event_id, "verification_id": row.verification_id,
+    return [{"id": row.id, "student_id": row.student_id, "student_name": student.full_name,
+             "event_id": row.event_id, "event_title": db.get(Event, row.event_id).title,
+             "college": student.college_name, "verification_id": row.verification_id,
              "issued_at": row.issued_at, "download_url": f"/certificates/{row.id}/download"} for row in rows]
 
 
@@ -85,4 +87,8 @@ def verify_certificate(verification_id: str, db: Session = Depends(get_db)):
     certificate = db.query(Certificate).filter_by(verification_id=verification_id).first()
     if not certificate:
         raise HTTPException(404, "Certificate not found")
-    return {"valid": True, "event_id": certificate.event_id, "issued_at": certificate.issued_at}
+    student = db.get(Student, certificate.student_id)
+    event = db.get(Event, certificate.event_id)
+    return {"valid": True, "student_name": student.full_name, "event_id": event.id,
+            "event_title": event.title, "college": student.college_name,
+            "verification_id": certificate.verification_id, "issued_at": certificate.issued_at}

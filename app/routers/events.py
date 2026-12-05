@@ -15,7 +15,8 @@ router = APIRouter(tags=["events"])
 
 def serialize(db: Session, event: Event):
     taken = db.query(func.count(Registration.id)).filter(Registration.event_id == event.id, Registration.status == RegistrationStatus.confirmed).scalar()
-    return EventRead.model_validate(event).model_copy(update={"seats_remaining": max(0, event.capacity - taken)})
+    college = ", ".join(event.target_colleges) if event.target_colleges else "All Colleges"
+    return EventRead.model_validate(event).model_copy(update={"seats_remaining": max(0, event.capacity - taken), "college": college})
 
 
 @router.get("/events", response_model=list[EventRead])
@@ -55,6 +56,9 @@ def create_event(data: EventCreate, admin=Depends(require_admin), db: Session = 
     if data.ends_at <= data.starts_at or data.registration_deadline > data.starts_at:
         raise HTTPException(422, "Event times or registration deadline are invalid")
     values = data.model_dump()
+    college = (values.pop("college", None) or "").strip()
+    if college and college.lower() not in {"all", "all colleges"} and not values.get("target_colleges"):
+        values["target_colleges"] = [college.lower()]
     if values.get("poster_url"):
         values["poster_url"] = str(values["poster_url"])
     event = Event(**values, created_by_admin_id=admin.id)
@@ -66,10 +70,14 @@ def create_event(data: EventCreate, admin=Depends(require_admin), db: Session = 
 
 @router.patch("/admin/events/{event_id}", response_model=EventRead)
 def update_event(event_id: uuid.UUID, data: EventPatch, admin=Depends(require_admin), db: Session = Depends(get_db)):
-    event = db.get(Event, event_id)
+    event = db.query(Event).filter_by(id=event_id).with_for_update().first()
     if not event:
         raise HTTPException(404, "Event not found")
     values = data.model_dump(exclude_unset=True)
+    college = values.pop("college", None)
+    if college is not None:
+        normalized = college.strip().lower()
+        values["target_colleges"] = None if normalized in {"", "all", "all colleges"} else [normalized]
     starts = values.get("starts_at", event.starts_at)
     ends = values.get("ends_at", event.ends_at)
     deadline = values.get("registration_deadline", event.registration_deadline)
@@ -89,7 +97,7 @@ def update_event(event_id: uuid.UUID, data: EventPatch, admin=Depends(require_ad
 
 @router.delete("/admin/events/{event_id}", status_code=204)
 def delete_event(event_id: uuid.UUID, admin=Depends(require_admin), db: Session = Depends(get_db)):
-    event = db.get(Event, event_id)
+    event = db.query(Event).filter_by(id=event_id).with_for_update().first()
     if not event:
         raise HTTPException(404, "Event not found")
     if db.query(Registration).filter(Registration.event_id == event_id).first():

@@ -9,7 +9,7 @@ from app.database import get_db
 from app.config import settings
 from app.dependencies import require_student
 from app.models import Attendance, Event, EventStatus, Registration, RegistrationStatus, Student
-from app.schemas import RegistrationRead
+from app.schemas import RegistrationRead, RsvpRequest
 from app.security import hash_qr_token, make_qr_token
 from app.services.email import queue_email
 
@@ -26,8 +26,28 @@ def waitlist_position(db: Session, registration: Registration):
     ).scalar()
 
 
+def registration_payload(db: Session, registration: Registration, *, qr_token: str | None = None):
+    attendance = db.query(Attendance).filter_by(registration_id=registration.id).first()
+    event = db.get(Event, registration.event_id)
+    return RegistrationRead(
+        registration_id=registration.id,
+        event_id=registration.event_id,
+        status=registration.status,
+        registered_at=registration.registered_at,
+        ticket_available=registration.status == RegistrationStatus.confirmed,
+        waitlist_position=waitlist_position(db, registration),
+        qr_token=qr_token,
+        attendance_status="attended" if attendance else "not_attended",
+        checked_in_at=attendance.checked_in_at if attendance else None,
+        student_name=registration.student.full_name,
+        event=event,
+        intake_responses=registration.intake_responses,
+    )
+
+
 @router.post("/events/{event_id}/registrations", response_model=RegistrationRead, status_code=201)
-def rsvp(event_id: uuid.UUID, background_tasks: BackgroundTasks, student: Student = Depends(require_student), db: Session = Depends(get_db)):
+def rsvp(event_id: uuid.UUID, background_tasks: BackgroundTasks, data: RsvpRequest | None = None,
+         student: Student = Depends(require_student), db: Session = Depends(get_db)):
     if settings.require_verified_email and not student.email_verified_at:
         raise HTTPException(403, "Verify your email before registering for events", headers={"X-Error-Code": "EMAIL_NOT_VERIFIED"})
     event = db.query(Event).filter(Event.id == event_id).with_for_update().first()
@@ -44,8 +64,11 @@ def rsvp(event_id: uuid.UUID, background_tasks: BackgroundTasks, student: Studen
     state = RegistrationStatus.confirmed if token else RegistrationStatus.waitlisted
     if reg:
         reg.status, reg.registered_at, reg.qr_token_hash = state, now, hash_qr_token(token) if token else None
+        reg.intake_responses = data.intake_responses if data else None
     else:
-        reg = Registration(student_id=student.id, event_id=event.id, registered_at=now, status=state, qr_token_hash=hash_qr_token(token) if token else None)
+        reg = Registration(student_id=student.id, event_id=event.id, registered_at=now, status=state,
+                           qr_token_hash=hash_qr_token(token) if token else None,
+                           intake_responses=data.intake_responses if data else None)
         db.add(reg)
     db.commit()
     db.refresh(reg)
@@ -65,9 +88,7 @@ def rsvp(event_id: uuid.UUID, background_tasks: BackgroundTasks, student: Studen
 @router.get("/registrations/me", response_model=list[RegistrationRead])
 def my_registrations(student: Student = Depends(require_student), db: Session = Depends(get_db)):
     rows = db.query(Registration).filter(Registration.student_id == student.id).order_by(Registration.registered_at.desc()).all()
-    return [RegistrationRead(registration_id=r.id, event_id=r.event_id, status=r.status, registered_at=r.registered_at,
-                             ticket_available=r.status == RegistrationStatus.confirmed and r.qr_token_hash is not None,
-                             waitlist_position=waitlist_position(db, r)) for r in rows]
+    return [registration_payload(db, registration) for registration in rows]
 
 
 @router.get("/registrations/{registration_id}/ticket")
@@ -80,17 +101,21 @@ def get_ticket(registration_id: uuid.UUID, response: Response, student: Student 
     reg.qr_token_hash = hash_qr_token(token)
     db.commit()
     response.headers["Cache-Control"] = "no-store"
-    checked_in = db.query(Attendance).filter_by(registration_id=reg.id).first() is not None
-    return {"registration_id": reg.id, "event_id": reg.event_id, "student_name": student.full_name,
-            "student_email": student.email, "qr_token": token, "attendance_status": "checked_in" if checked_in else "not_checked_in"}
+    return registration_payload(db, reg, qr_token=token).model_dump(mode="json") | {
+        "student_name": student.full_name,
+        "student_email": student.email,
+    }
 
 
 @router.delete("/registrations/{registration_id}", status_code=204)
 def cancel(registration_id: uuid.UUID, background_tasks: BackgroundTasks, student: Student = Depends(require_student), db: Session = Depends(get_db)):
-    reg = db.query(Registration).filter_by(id=registration_id, student_id=student.id).with_for_update().first()
+    reg = db.query(Registration).filter_by(id=registration_id, student_id=student.id).first()
     if not reg or reg.status == RegistrationStatus.cancelled:
         raise HTTPException(404, "Registration not found")
     event = db.query(Event).filter_by(id=reg.event_id).with_for_update().first()
+    reg = db.query(Registration).filter_by(id=registration_id, student_id=student.id).with_for_update().first()
+    if not reg or reg.status == RegistrationStatus.cancelled:
+        raise HTTPException(404, "Registration not found")
     if event and event.starts_at <= datetime.now(timezone.utc):
         raise HTTPException(409, "Registration cannot be cancelled after the event starts")
     promoted_student = None

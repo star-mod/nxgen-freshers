@@ -11,7 +11,7 @@ class StudentCreate(BaseModel):
     email: EmailStr
     password: str = Field(min_length=10, max_length=128)
     phone: str | None = None
-    college_name: str = Field(min_length=2, max_length=200)
+    college_name: str = Field(default="Pending profile", max_length=200)
     usn: str | None = Field(default=None, max_length=80)
     branch: str | None = None
     academic_year: str | None = None
@@ -28,6 +28,8 @@ class StudentRead(BaseModel):
     branch: str | None
     academic_year: str | None
     email_verified_at: datetime | None
+    role: str = "student"
+    profile_completed: bool = False
 
 
 class LoginRequest(BaseModel):
@@ -52,6 +54,8 @@ class TokenResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
     role: str
+    user: dict
+    development_verification_token: str | None = None
 
 
 class ProfileUpdate(BaseModel):
@@ -75,6 +79,7 @@ class EventCreate(BaseModel):
     capacity: int = Field(gt=0)
     registration_deadline: datetime
     eligibility: str | None = None
+    college: str | None = None
     target_colleges: list[str] | None = None
     status: EventStatus = EventStatus.draft
 
@@ -103,6 +108,7 @@ class EventPatch(BaseModel):
     capacity: int | None = Field(default=None, gt=0)
     registration_deadline: datetime | None = None
     eligibility: str | None = None
+    college: str | None = None
     target_colleges: list[str] | None = None
     status: EventStatus | None = None
 
@@ -133,6 +139,7 @@ class EventRead(BaseModel):
     capacity: int
     registration_deadline: datetime
     eligibility: str | None
+    college: str | None = None
     target_colleges: list[str] | None = None
     status: EventStatus
     seats_remaining: int | None = None
@@ -146,16 +153,35 @@ class RegistrationRead(BaseModel):
     ticket_available: bool
     waitlist_position: int | None = None
     qr_token: str | None = None
+    attendance_status: str = "not_attended"
+    checked_in_at: datetime | None = None
+    student_name: str | None = None
+    event: EventRead | None = None
+    intake_responses: dict | None = None
+
+
+class RsvpRequest(BaseModel):
+    intake_responses: dict[str, str] | None = None
 
 
 class CheckInRequest(BaseModel):
-    token: str
-    event_id: uuid.UUID
+    qr_token: str
+    event_id: uuid.UUID | None = None
 
 
 class FeedbackCreate(BaseModel):
     rating: int = Field(ge=1, le=5)
     comments: str | None = Field(default=None, max_length=5000)
+    relevance: str | None = Field(default=None, max_length=80)
+
+
+class IssueCertificateRequest(BaseModel):
+    registration_id: uuid.UUID
+
+
+class AnnouncementCreate(BaseModel):
+    title: str = Field(min_length=1, max_length=200)
+    message: str = Field(min_length=1, max_length=10000)
 
 
 class FeedbackRead(BaseModel):
@@ -165,3 +191,4 @@ class FeedbackRead(BaseModel):
     rating: int
     comments: str | None
     submitted_at: datetime
+    relevance: str | None = None

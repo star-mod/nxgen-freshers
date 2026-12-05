@@ -8,7 +8,7 @@ FastAPI service for the NXGENVARSITY × PRERANA event portal.
 2. Copy `.env.example` to `.env`; replace `JWT_SECRET_KEY` and `QR_TOKEN_PEPPER` with separate random secrets. Set SMTP values to enable account and event email.
 3. Create the `nxgenvarsity` PostgreSQL database. With Docker Compose, the API container must use `postgresql+psycopg://postgres:postgres@db:5432/nxgenvarsity` as `DATABASE_URL`.
 4. Create a virtual environment, install `requirements.txt`, then run `uvicorn app.main:app --reload`.
-5. Create the first administrator with `python -m app.bootstrap_admin --name "Portal Admin" --email admin@example.com` and enter a password when prompted.
+5. Create an administrator with `python -m app.bootstrap_admin --name "Portal Admin" --email admin@example.com` and enter a password when prompted. Use `--role coordinator` for a scanner account.
 6. Open `/docs` for Swagger UI or `/health` for the health check.
 
 Development currently creates tables at startup. Generate the initial migration with `alembic revision --autogenerate -m "initial schema"`, apply it with `alembic upgrade head`, then set `ENVIRONMENT=production` to disable automatic schema creation.

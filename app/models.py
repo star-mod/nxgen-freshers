@@ -48,6 +48,14 @@ class Student(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now_utc)
     registrations: Mapped[list["Registration"]] = relationship(back_populates="student")
 
+    @property
+    def role(self):
+        return "student"
+
+    @property
+    def profile_completed(self):
+        return self.college_name != "Pending profile"
+
 
 class Admin(Base):
     __tablename__ = "admins"
@@ -81,6 +89,10 @@ class Event(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now_utc)
     registrations: Mapped[list["Registration"]] = relationship(back_populates="event")
 
+    @property
+    def college(self):
+        return ", ".join(self.target_colleges) if self.target_colleges else "All Colleges"
+
 
 class Registration(Base):
     __tablename__ = "registrations"
@@ -91,6 +103,7 @@ class Registration(Base):
     registered_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now_utc)
     status: Mapped[RegistrationStatus] = mapped_column(Enum(RegistrationStatus))
     qr_token_hash: Mapped[str | None] = mapped_column(String(64), unique=True)
+    intake_responses: Mapped[dict | None] = mapped_column(JSONB)
     student: Mapped[Student] = relationship(back_populates="registrations")
     event: Mapped[Event] = relationship(back_populates="registrations")
 
@@ -110,6 +123,7 @@ class Feedback(Base):
     student_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("students.id", ondelete="RESTRICT"))
     event_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("events.id", ondelete="RESTRICT"))
     rating: Mapped[int] = mapped_column(Integer)
+    relevance: Mapped[str | None] = mapped_column(String(80))
     comments: Mapped[str | None] = mapped_column(Text)
     submitted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now_utc)
 
@@ -131,6 +145,8 @@ class Notification(Base):
     student_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("students.id", ondelete="SET NULL"))
     event_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("events.id", ondelete="SET NULL"))
     type: Mapped[str] = mapped_column(String(80))
+    title: Mapped[str | None] = mapped_column(String(200))
+    message: Mapped[str | None] = mapped_column(Text)
     channel: Mapped[str] = mapped_column(String(32), default="email")
     delivery_status: Mapped[str] = mapped_column(String(32), default="pending")
     provider_message_id: Mapped[str | None] = mapped_column(String(255))
