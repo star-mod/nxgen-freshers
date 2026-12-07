@@ -16,6 +16,7 @@ export default function LoginPage() {
   const [error, setError] = useState('')
 
   const sessionExpired = searchParams.get('reason') === 'session_expired'
+  const isAdminLogin = searchParams.get('role') === 'admin'
   const fromPath = location.state?.from?.pathname
 
   const handleSubmit = async (e) => {
@@ -54,9 +55,13 @@ export default function LoginPage() {
       <div className="mx-auto w-full max-w-md">
         <div className="mb-8 text-center">
           <BrandLogo to="/" />
-          <h1 className="mt-5 font-display text-2xl font-bold text-slate-900">Welcome back</h1>
+          <h1 className="mt-5 font-display text-2xl font-bold text-slate-900">
+            {isAdminLogin ? 'Admin Portal Login' : 'Welcome back'}
+          </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Sign in to access your Prerana events, QR tickets, and certificates.
+            {isAdminLogin
+              ? 'Sign in with your administrator or coordinator account to manage events and attendance.'
+              : 'Sign in to access your Prerana events, QR tickets, and certificates.'}
           </p>
         </div>
 
@@ -97,9 +102,11 @@ export default function LoginPage() {
                 <label htmlFor="login-password" className="block text-xs font-semibold text-slate-700">
                   Password
                 </label>
-                <Link to="/forgot-password" className="text-xs font-medium text-orange-700 hover:text-orange-600">
-                  Forgot password?
-                </Link>
+                {!isAdminLogin && (
+                  <Link to="/forgot-password" className="text-xs font-medium text-orange-700 hover:text-orange-600">
+                    Forgot password?
+                  </Link>
+                )}
               </div>
               <div className="relative">
                 <Lock className="absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
@@ -124,7 +131,7 @@ export default function LoginPage() {
             </button>
           </form>
 
-          {USE_MOCKS && (
+          {USE_MOCKS && !isAdminLogin && (
             <div className="mt-6 border-t border-white/60 pt-5">
               <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-2.5">
                 Demo Mode Quick-Fill
@@ -155,12 +162,18 @@ export default function LoginPage() {
             </div>
           )}
 
-          <p className="mt-6 text-center text-xs text-slate-600">
-            New to Prerana?{' '}
-            <Link to="/signup" className="font-semibold text-orange-700 hover:text-orange-600">
-              Create an account
-            </Link>
-          </p>
+          {isAdminLogin ? (
+            <p className="mt-6 text-center text-xs text-slate-600">
+              Admin accounts are provisioned by the portal administrator. Contact them if you need access.
+            </p>
+          ) : (
+            <p className="mt-6 text-center text-xs text-slate-600">
+              New to Prerana?{' '}
+              <Link to="/signup" className="font-semibold text-orange-700 hover:text-orange-600">
+                Create an account
+              </Link>
+            </p>
+          )}
         </div>
       </div>
     </div>

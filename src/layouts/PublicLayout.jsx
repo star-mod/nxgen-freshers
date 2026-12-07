@@ -39,6 +39,12 @@ export default function PublicLayout() {
             ) : (
               <>
                 <Link
+                  to="/login?role=admin"
+                  className="rounded-xl px-4 py-2 text-sm font-semibold text-orange-700 hover:bg-white/70"
+                >
+                  Admin Login
+                </Link>
+                <Link
                   to="/login"
                   className="rounded-xl px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-white/70"
                 >
@@ -84,16 +90,23 @@ export default function PublicLayout() {
               ) : (
                 <>
                   <Link
+                    to="/login?role=admin"
+                    onClick={() => setOpen(false)}
+                    className="flex-1 text-center rounded-xl border border-orange-300 bg-white/70 px-3 py-2 text-xs font-semibold text-orange-700"
+                  >
+                    Admin Login
+                  </Link>
+                  <Link
                     to="/login"
                     onClick={() => setOpen(false)}
-                    className="flex-1 text-center rounded-xl border border-slate-300 bg-white/70 px-4 py-2 text-sm font-semibold text-slate-800"
+                    className="flex-1 text-center rounded-xl border border-slate-300 bg-white/70 px-3 py-2 text-xs font-semibold text-slate-800"
                   >
                     Log in
                   </Link>
                   <Link
                     to="/signup"
                     onClick={() => setOpen(false)}
-                    className="flex-1 text-center rounded-xl bg-orange-600 px-4 py-2 text-sm font-semibold text-white"
+                    className="flex-1 text-center rounded-xl bg-orange-600 px-3 py-2 text-xs font-semibold text-white"
                   >
                     Sign up
                   </Link>
