@@ -14,7 +14,7 @@ Backend: transactional registration, seat accounting, cancellation and waitlist 
 
 ## Stage 4 ? Attendance and communication
 
-Backend: opaque QR token/ticket endpoint, scanner validation, duplicate check-in protection, confirmations and reminders. Frontend: QR ticket and coordinator/admin attendance views.
+Backend: opaque QR token/ticket endpoint, scanner validation, duplicate check-in protection, confirmations and reminders. Frontend: QR ticket and admin attendance views.
 
 ## Stage 5 ? Feedback, certificates and reporting
 

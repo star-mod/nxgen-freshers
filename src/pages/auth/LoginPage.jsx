@@ -17,8 +17,6 @@ export default function LoginPage() {
 
   const sessionExpired = searchParams.get('reason') === 'session_expired'
   const isAdminLogin = searchParams.get('role') === 'admin'
-  const isCoordinatorLogin = searchParams.get('role') === 'coordinator'
-  const isStaffLogin = isAdminLogin || isCoordinatorLogin
   const fromPath = location.state?.from?.pathname
 
   const handleSubmit = async (e) => {
@@ -34,8 +32,6 @@ export default function LoginPage() {
         navigate(fromPath, { replace: true })
       } else if (user.role === 'admin') {
         navigate('/admin', { replace: true })
-      } else if (user.role === 'coordinator') {
-        navigate('/admin/attendance', { replace: true })
       } else if (!user.profile_completed) {
         navigate('/profile-setup', { replace: true })
       } else {
@@ -58,18 +54,12 @@ export default function LoginPage() {
         <div className="mb-8 text-center">
           <BrandLogo to="/" />
           <h1 className="mt-5 font-display text-2xl font-bold text-slate-900">
-            {isAdminLogin
-              ? 'Admin Portal Login'
-              : isCoordinatorLogin
-                ? 'Coordinator Portal Login'
-                : 'Welcome back'}
+            {isAdminLogin ? 'Admin Portal Login' : 'Welcome back'}
           </h1>
           <p className="mt-1 text-sm text-slate-600">
             {isAdminLogin
-              ? 'Sign in to manage events, review student registrations, and oversee attendance.'
-              : isCoordinatorLogin
-                ? 'Sign in to review student registrations and record event attendance. Workshop management is admin-only.'
-                : 'Sign in to access your Prerana events, QR tickets, and certificates.'}
+              ? 'Sign in to manage events, review student registrations, and record attendance.'
+              : 'Sign in to access your Prerana events, QR tickets, and certificates.'}
           </p>
         </div>
 
@@ -110,7 +100,7 @@ export default function LoginPage() {
                 <label htmlFor="login-password" className="block text-xs font-semibold text-slate-700">
                   Password
                 </label>
-                {!isStaffLogin && (
+                {!isAdminLogin && (
                   <Link to="/forgot-password" className="text-xs font-medium text-orange-700 hover:text-orange-600">
                     Forgot password?
                   </Link>
@@ -139,7 +129,7 @@ export default function LoginPage() {
             </button>
           </form>
 
-          {USE_MOCKS && !isStaffLogin && (
+          {USE_MOCKS && !isAdminLogin && (
             <div className="mt-6 border-t border-white/60 pt-5">
               <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-2.5">
                 Demo Mode Quick-Fill
@@ -154,13 +144,6 @@ export default function LoginPage() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => fillDemoAccount('coordinator@nxgenvarsity.in')}
-                  className="rounded-lg border border-white/80 bg-white/70 px-2 py-1.5 text-xs font-semibold text-rose-700 hover:bg-white"
-                >
-                  Coordinator
-                </button>
-                <button
-                  type="button"
                   onClick={() => fillDemoAccount('admin@nxgenvarsity.in')}
                   className="rounded-lg border border-white/80 bg-white/70 px-2 py-1.5 text-xs font-semibold text-orange-700 hover:bg-white"
                 >
@@ -170,9 +153,9 @@ export default function LoginPage() {
             </div>
           )}
 
-          {isStaffLogin ? (
+          {isAdminLogin ? (
             <p className="mt-6 text-center text-xs text-slate-600">
-              Staff accounts are provisioned by the portal administrator. Contact them if you need access.
+              Admin accounts are provisioned by the portal administrator. Contact them if you need access.
             </p>
           ) : (
             <p className="mt-6 text-center text-xs text-slate-600">

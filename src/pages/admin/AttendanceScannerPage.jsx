@@ -212,7 +212,7 @@ export default function AttendanceScannerPage() {
           Student Registrations &amp; Attendance
         </h2>
         <p className="mt-1 mb-4 text-xs text-slate-600">
-          Review student profiles and RSVP answers. Coordinators can record attendance; workshop management is admin-only.
+          Review student profiles and RSVP answers, and record attendance for confirmed tickets.
         </p>
         {listError && (
           <div role="alert" className="mb-4 rounded-xl border border-rose-300 bg-rose-50/90 p-3 text-xs text-rose-700">

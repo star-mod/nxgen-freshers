@@ -15,6 +15,7 @@ def now_utc():
 
 class Role(str, enum.Enum):
     admin = "admin"
+    # Keep the legacy database enum value readable; coordinator login is disabled.
     coordinator = "coordinator"
     student = "student"
 

@@ -7,7 +7,7 @@ from sqlalchemy import or_
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app.models import AccountToken, Admin, Student
+from app.models import AccountToken, Admin, Role, Student
 from app.schemas import ForgotPasswordRequest, LoginRequest, ResetPasswordRequest, StudentCreate, StudentRead, TokenResponse, VerifyEmailRequest
 from app.security import create_access_token, hash_action_token, hash_password, verify_password
 from app.services.email import queue_email
@@ -79,7 +79,7 @@ def login(data: LoginRequest, background_tasks: BackgroundTasks, db: Session = D
         profile = StudentRead.model_validate(user).model_dump(mode="json")
         return TokenResponse(access_token=create_access_token(str(user.id), "student"), role="student", user=profile)
     admin = db.query(Admin).filter(Admin.email == email).first()
-    if admin and verify_password(data.password, admin.password_hash) and admin.is_active:
+    if admin and verify_password(data.password, admin.password_hash) and admin.is_active and admin.role == Role.admin:
         role = admin.role.value
         return TokenResponse(access_token=create_access_token(str(admin.id), role), role=role,
                              user={"id": str(admin.id), "name": admin.name, "full_name": admin.name,

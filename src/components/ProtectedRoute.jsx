@@ -5,8 +5,7 @@ import { useAuth } from '../hooks/useAuth'
 export default function ProtectedRoute({ children, allowedRoles }) {
   const { isAuthenticated, user } = useAuth()
   const location = useLocation()
-  const homePath =
-    user?.role === 'student' ? '/dashboard' : user?.role === 'coordinator' ? '/admin/attendance' : '/admin'
+  const homePath = user?.role === 'student' ? '/dashboard' : user?.role === 'admin' ? '/admin' : '/'
 
   if (!isAuthenticated) {
     return <Navigate to="/login" state={{ from: location }} replace />

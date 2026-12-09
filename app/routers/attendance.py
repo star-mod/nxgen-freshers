@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app.dependencies import require_staff
+from app.dependencies import require_admin
 from app.models import Attendance, Event, EventStatus, Registration, RegistrationStatus
 from app.schemas import CheckInRequest
 from app.security import hash_qr_token
@@ -13,7 +13,7 @@ router = APIRouter(prefix="/attendance", tags=["attendance"])
 
 
 @router.post("/check-in")
-def check_in(data: CheckInRequest, admin=Depends(require_staff), db: Session = Depends(get_db)):
+def check_in(data: CheckInRequest, admin=Depends(require_admin), db: Session = Depends(get_db)):
     query = db.query(Registration).filter_by(qr_token_hash=hash_qr_token(data.qr_token), status=RegistrationStatus.confirmed)
     if data.event_id:
         query = query.filter(Registration.event_id == data.event_id)

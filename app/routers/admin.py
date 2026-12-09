@@ -15,7 +15,7 @@ from reportlab.pdfgen import canvas
 
 from app.config import settings
 from app.database import get_db
-from app.dependencies import require_admin, require_staff
+from app.dependencies import require_admin
 from app.models import Attendance, Certificate, Event, Feedback, Registration, RegistrationStatus, Student
 from app.schemas import AnnouncementCreate, IssueCertificateRequest
 from app.services.email import queue_email
@@ -37,7 +37,7 @@ def analytics(admin=Depends(require_admin), db: Session = Depends(get_db)):
 
 
 @router.get("/registrations")
-def all_registrations(staff=Depends(require_staff), db: Session = Depends(get_db)):
+def all_registrations(admin=Depends(require_admin), db: Session = Depends(get_db)):
     rows = db.query(Registration, Student, Event, Attendance).join(
         Student, Student.id == Registration.student_id
     ).join(

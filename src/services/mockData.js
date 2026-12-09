@@ -25,19 +25,6 @@ export const INITIAL_USERS = [
     email_verified: true,
     profile_completed: true,
   },
-  {
-    id: 'usr_coord_01',
-    role: 'coordinator',
-    full_name: 'Rohan Kulkarni',
-    email: 'coordinator@nxgenvarsity.in',
-    phone: '+91 97402 88990',
-    college_name: 'BMS College of Engineering',
-    usn: '1BM24IS042',
-    branch: 'Information Science',
-    academic_year: '3rd Year Coordinator',
-    email_verified: true,
-    profile_completed: true,
-  },
 ]
 
 export const INITIAL_EVENTS = [

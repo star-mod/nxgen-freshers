@@ -4,22 +4,53 @@ from datetime import datetime, timezone
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 
-from fastapi import HTTPException
+from fastapi import BackgroundTasks, HTTPException
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
 
-from app.dependencies import require_admin, require_staff
-from app.models import RegistrationStatus, Role
+from app.dependencies import require_admin
+from app.models import Admin, RegistrationStatus, Role, Student
+from app.routers.auth import login
 from app.routers.admin import all_registrations
+from app.schemas import LoginRequest
+from app.security import hash_password
 
 
-class StaffAccessTests(unittest.TestCase):
-    def test_coordinators_can_read_staff_data_but_not_admin_actions(self):
-        coordinator = object()
+class AdminAccessTests(unittest.TestCase):
+    def test_only_admins_pass_admin_access_guard(self):
+        admin = object()
 
-        self.assertIs(require_staff((coordinator, Role.coordinator)), coordinator)
+        self.assertIs(require_admin((admin, Role.admin)), admin)
         with self.assertRaises(HTTPException):
-            require_admin((coordinator, Role.coordinator))
+            require_admin((object(), Role.coordinator))
         with self.assertRaises(HTTPException):
-            require_staff((object(), Role.student))
+            require_admin((object(), Role.student))
+
+    def test_legacy_coordinator_account_cannot_log_in(self):
+        engine = create_engine("sqlite://")
+        Admin.__table__.create(engine)
+        Student.__table__.create(engine)
+        session = sessionmaker(bind=engine)()
+        session.add(
+            Admin(
+                name="Legacy Coordinator",
+                email="coordinator@example.com",
+                password_hash=hash_password("coordinator-password"),
+                role=Role.coordinator,
+            )
+        )
+        session.commit()
+
+        with self.assertRaises(HTTPException) as error:
+            login(
+                LoginRequest(email="coordinator@example.com", password="coordinator-password"),
+                BackgroundTasks(),
+                session,
+            )
+
+        self.assertEqual(error.exception.status_code, 401)
+        session.close()
+        engine.dispose()
 
     def test_registration_list_includes_student_profile_and_all_rsvp_answers(self):
         registration_id = uuid.uuid4()
@@ -58,7 +89,7 @@ class StaffAccessTests(unittest.TestCase):
         db = MagicMock()
         db.query.return_value = query
 
-        rows = all_registrations(staff=object(), db=db)
+        rows = all_registrations(admin=object(), db=db)
 
         self.assertEqual(rows[0]["student_email"], "student@example.com")
         self.assertEqual(rows[0]["student_phone"], "+911234567890")

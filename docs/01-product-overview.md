@@ -15,7 +15,6 @@
 
 - **Student:** manages a profile, browses events, registers, presents tickets, submits feedback and retrieves certificates.
 - **Admin:** manages events, registrations, attendance, communications, feedback and certificates; views analytics.
-- **Coordinator (optional):** has scoped attendance-scanning permissions for assigned events.
 
 ## Student journey
 
