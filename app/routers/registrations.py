@@ -11,7 +11,7 @@ from app.dependencies import require_student
 from app.models import Attendance, Event, EventStatus, Registration, RegistrationStatus, Student
 from app.schemas import RegistrationRead, RsvpRequest
 from app.security import hash_qr_token, make_qr_token
-from app.services.email import queue_email
+from app.services.email import format_event_location, queue_email
 
 router = APIRouter(tags=["registrations"])
 
@@ -74,13 +74,17 @@ def rsvp(event_id: uuid.UUID, background_tasks: BackgroundTasks, data: RsvpReque
     db.refresh(reg)
     if state == RegistrationStatus.confirmed:
         subject = f"Registration confirmed: {event.title}"
-        body = f"Hi {student.full_name},\n\nYour registration for {event.title} is confirmed. Open your registrations in the student portal to display your QR ticket.\n\nEvent time: {event.starts_at.isoformat()}\nVenue: {event.venue}"
+        body = (
+            f"Hi {student.full_name},\n\nCongratulations! Your place at {event.title} is confirmed. "
+            "Welcome to the event. Open your registrations in the student portal to display your QR ticket.\n\n"
+            f"Event time: {event.starts_at.isoformat()}\n{format_event_location(event)}"
+        )
         queue_email(background_tasks, db, student_id=student.id, event_id=event.id, recipient=student.email,
                     notification_type="registration_confirmation", subject=subject, body=body)
     else:
         queue_email(background_tasks, db, student_id=student.id, event_id=event.id, recipient=student.email,
                     notification_type="waitlist_confirmation", subject=f"Waitlisted: {event.title}",
-                    body=f"Hi {student.full_name},\n\nThe event is currently full. You are on the waitlist at position {waitlist_position(db, reg)}. We will notify you if a seat opens.")
+                    body=f"Hi {student.full_name},\n\nThe event is currently full. You are on the waitlist at position {waitlist_position(db, reg)}. We will notify you if a seat opens.\n\n{format_event_location(event)}")
     return RegistrationRead(registration_id=reg.id, event_id=reg.event_id, status=reg.status, registered_at=reg.registered_at,
                             ticket_available=bool(token), waitlist_position=waitlist_position(db, reg), qr_token=token)
 

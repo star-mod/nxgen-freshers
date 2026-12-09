@@ -55,8 +55,10 @@ The RSVP token is returned at registration. Fetching the ticket JSON or QR image
 ## Event card response
 
 ```json
-{"id":"evt_456","title":"Design Thinking Workshop","category":"workshop","starts_at":"2027-01-15T10:00:00+05:30","venue":"Main Auditorium","poster_url":"https://example.invalid/poster.jpg","capacity":120,"seats_remaining":18,"registration_deadline":"2027-01-12T23:59:00+05:30","status":"published"}
+{"id":"evt_456","title":"Design Thinking Workshop","category":"workshop","starts_at":"2027-01-15T10:00:00+05:30","venue":"Main Auditorium","google_place_id":"ChIJexample","poster_url":"https://example.invalid/poster.jpg","capacity":120,"seats_remaining":18,"registration_deadline":"2027-01-12T23:59:00+05:30","status":"published"}
 ```
+
+Admin event creation requires an admin-authored `venue` label and a `google_place_id` selected through Google Maps. Only the place ID is persisted; Maps directions links are generated from it when displayed or emailed. RSVP and waitlist emails include the venue label and Google Maps link.
 
 ## Frontend behavior
 

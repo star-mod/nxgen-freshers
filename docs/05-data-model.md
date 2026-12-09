@@ -4,9 +4,9 @@ Suggested PostgreSQL relational model. Adjust exact column names/types while pre
 
 ## Entities
 
-- **Student:** id (UUID/PK), full_name, normalized email (unique), phone, college_name, USN (unique when present), branch, academic_year, password_hash, email_verified_at, created_at, updated_at, is_active.
+- **Student:** id (UUID/PK), full_name, normalized email (unique), phone, college_name, USN (unique when present), branch, academic_year, password_hash, email_verified_at, welcome_email_sent_at, welcome_email_queued_at, created_at, updated_at, is_active.
 - **Admin:** id, name, unique email, password_hash, role, permissions, created_at, is_active.
-- **Event:** id, title, description, category, poster_url, starts_at, ends_at, venue, organizer, capacity, registration_deadline, eligibility, status, created_by_admin_id (FK), timestamps. Capacity must be positive and dates valid.
+- **Event:** id, title, description, category, poster_url, starts_at, ends_at, venue, google_place_id, organizer, capacity, registration_deadline, eligibility, status, created_by_admin_id (FK), timestamps. Admins author the venue label and select a Google Maps place; persist only its place ID, then generate directions links when needed. Do not persist Google-provided names or addresses. Capacity must be positive and dates valid.
 - **Registration:** id, student_id (FK), event_id (FK), registered_at, status (confirmed/waitlisted/cancelled), QR token hash or secure token reference, optional waitlist_position. Unique (student_id,event_id); index event/status and student/date.
 - **Attendance:** id, registration_id (FK), checked_in_at, status, checked_in_by_admin_id (FK, nullable). Unique registration_id prevents duplicate check-in.
 - **Feedback:** id, student_id (FK), event_id (FK), rating, comments, optional structured answers, submitted_at. Unique (student_id,event_id); constrain rating (for example 1?5).
