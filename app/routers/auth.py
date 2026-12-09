@@ -1,6 +1,9 @@
+import logging
+import secrets
 from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, status
+from sqlalchemy import or_
 from sqlalchemy.orm import Session
 
 from app.database import get_db
@@ -8,10 +11,10 @@ from app.models import AccountToken, Admin, Student
 from app.schemas import ForgotPasswordRequest, LoginRequest, ResetPasswordRequest, StudentCreate, StudentRead, TokenResponse, VerifyEmailRequest
 from app.security import create_access_token, hash_action_token, hash_password, verify_password
 from app.services.email import queue_email
-import secrets
 
 from app.config import settings
 router = APIRouter(prefix="/auth", tags=["auth"])
+logger = logging.getLogger(__name__)
 
 
 @router.post("/register", response_model=TokenResponse, status_code=201)
@@ -45,10 +48,34 @@ def register(data: StudentCreate, background_tasks: BackgroundTasks, db: Session
 
 
 @router.post("/login", response_model=TokenResponse)
-def login(data: LoginRequest, db: Session = Depends(get_db)):
+def login(data: LoginRequest, background_tasks: BackgroundTasks, db: Session = Depends(get_db)):
     email = data.email.lower()
     user = db.query(Student).filter(Student.email == email).first()
     if user and verify_password(data.password, user.password_hash) and user.is_active:
+        now = datetime.now(timezone.utc)
+        if not (settings.smtp_host and settings.email_from):
+            logger.warning("Skipped first-login welcome email for student %s because SMTP is not configured", user.id)
+        else:
+            claimed = db.query(Student).filter(
+                Student.id == user.id,
+                Student.welcome_email_sent_at.is_(None),
+                or_(
+                    Student.welcome_email_queued_at.is_(None),
+                    Student.welcome_email_queued_at < now - timedelta(minutes=15),
+                ),
+            ).update({Student.welcome_email_queued_at: now}, synchronize_session=False)
+            db.commit()
+            if claimed:
+                queue_email(
+                    background_tasks,
+                    db,
+                    student_id=user.id,
+                    event_id=None,
+                    recipient=user.email,
+                    notification_type="first_login_welcome",
+                    subject="Welcome to NXGENVARSITY",
+                    body=f"Hi {user.full_name},\n\nWelcome to NXGENVARSITY! Your account is ready. Explore upcoming campus events and RSVP to the workshops that interest you.\n\nWe’re glad you’re here.",
+                )
         profile = StudentRead.model_validate(user).model_dump(mode="json")
         return TokenResponse(access_token=create_access_token(str(user.id), "student"), role="student", user=profile)
     admin = db.query(Admin).filter(Admin.email == email).first()

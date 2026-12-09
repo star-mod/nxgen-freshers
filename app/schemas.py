@@ -75,6 +75,7 @@ class EventCreate(BaseModel):
     starts_at: datetime
     ends_at: datetime
     venue: str
+    google_place_id: str = Field(min_length=1, max_length=255)
     organizer: str
     capacity: int = Field(gt=0)
     registration_deadline: datetime
@@ -104,6 +105,7 @@ class EventPatch(BaseModel):
     starts_at: datetime | None = None
     ends_at: datetime | None = None
     venue: str | None = None
+    google_place_id: str | None = Field(default=None, max_length=255)
     organizer: str | None = None
     capacity: int | None = Field(default=None, gt=0)
     registration_deadline: datetime | None = None
@@ -135,6 +137,7 @@ class EventRead(BaseModel):
     starts_at: datetime
     ends_at: datetime
     venue: str
+    google_place_id: str | None = None
     organizer: str
     capacity: int
     registration_deadline: datetime

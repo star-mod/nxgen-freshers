@@ -5,13 +5,19 @@ FastAPI service for the NXGENVARSITY × PRERANA event portal.
 ## Local setup
 
 1. Install Python 3.11+ and PostgreSQL, or Docker Desktop.
-2. Copy `.env.example` to `.env`; replace `JWT_SECRET_KEY` and `QR_TOKEN_PEPPER` with separate random secrets. Set SMTP values to enable account and event email.
+2. Copy `.env.example` to `.env`; replace `JWT_SECRET_KEY` and `QR_TOKEN_PEPPER` with separate random secrets. Set SMTP values to enable account, event, and first-login email.
 3. Create the `nxgenvarsity` PostgreSQL database. With Docker Compose, the API container must use `postgresql+psycopg://postgres:postgres@db:5432/nxgenvarsity` as `DATABASE_URL`.
 4. Create a virtual environment, install `requirements.txt`, then run `uvicorn app.main:app --reload`.
 5. Create an administrator with `python -m app.bootstrap_admin --name "Portal Admin" --email admin@example.com` and enter a password when prompted. Use `--role coordinator` for a scanner account.
 6. Open `/docs` for Swagger UI or `/health` for the health check.
 
-Development currently creates tables at startup. Generate the initial migration with `alembic revision --autogenerate -m "initial schema"`, apply it with `alembic upgrade head`, then set `ENVIRONMENT=production` to disable automatic schema creation.
+Apply database changes with `alembic upgrade head`. Development can create missing tables at startup; production requires migrations to be applied before starting the API. The Docker image includes the Alembic configuration and migration files for deployment release commands.
+
+## Email and Google Maps
+
+The backend sends student welcome emails once after the first successful login and includes the admin-authored venue label and Google Maps directions link in RSVP and waitlist emails. Event records persist only the Google place ID; the directions link is generated when needed, and Google-provided names and addresses are not stored. Email delivery uses the configured SMTP sender. Configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, and `EMAIL_FROM` in the backend deployment environment. Without a configured sender, welcome email delivery is skipped; configure SMTP before students sign in. The first-login welcome email is retried on a later login if SMTP delivery fails.
+
+The frontend event editor uses Google Places Autocomplete, restricted to India, to select an event location. Keep the widget's Google attribution visible. Enable Maps JavaScript API and Places API (New) in Google Cloud, then set `VITE_GOOGLE_MAPS_API_KEY` in the frontend build environment. Restrict the key by HTTP referrer to the production site and local development origin; do not commit a key to the repository.
 
 ## Admin login
 

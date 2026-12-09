@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Download, Edit3, Plus, Trash2, Users, X } from 'lucide-react'
 import { ErrorState, LoadingState } from '../../components/StateBanner'
+import GoogleMapsPlacePicker from '../../components/GoogleMapsPlacePicker'
 import StatusBadge from '../../components/StatusBadge'
 import { adminService, eventService } from '../../services/platformService'
 import { downloadCsv, formatDateTime } from '../../utils/format'
@@ -13,6 +14,7 @@ const EMPTY_FORM = {
   starts_at: '2027-02-10T10:00:00+05:30',
   ends_at: '2027-02-10T16:00:00+05:30',
   venue: '',
+  google_place_id: '',
   organizer: 'NxGenVarsity',
   speaker: '',
   poster_url: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1000&q=80',
@@ -29,6 +31,7 @@ export default function AdminEventsPage() {
   const [error, setError] = useState('')
   const [editing, setEditing] = useState(null)
   const [saving, setSaving] = useState(false)
+  const [formError, setFormError] = useState('')
   const [selectedEventId, setSelectedEventId] = useState(null)
 
   const load = async () => {
@@ -54,7 +57,15 @@ export default function AdminEventsPage() {
 
   const handleSave = async (e) => {
     e.preventDefault()
-    if (!editing.title.trim() || !editing.venue.trim()) return
+    if (!editing.title.trim()) {
+      setFormError('Enter an event title.')
+      return
+    }
+    if (!editing.venue.trim() || !editing.google_place_id) {
+      setFormError('Search Google Maps and select a place before saving the event.')
+      return
+    }
+    setFormError('')
     setSaving(true)
     try {
       await adminService.saveEvent({
@@ -175,15 +186,32 @@ export default function AdminEventsPage() {
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Location / Venue *</label>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">Venue / Location Name *</label>
               <input
                 type="text"
-                placeholder="e.g. Main Auditorium, Block A"
+                placeholder="e.g. Main Auditorium, BMS College"
                 value={editing.venue}
                 onChange={(e) => setEditing({ ...editing, venue: e.target.value })}
                 className={`w-full ${inputCls}`}
                 required
               />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">Find this location on Google Maps *</label>
+              <GoogleMapsPlacePicker
+                venue={editing.venue}
+                googlePlaceId={editing.google_place_id}
+                onPlaceSelected={(googlePlaceId) => {
+                  setEditing((current) => ({
+                    ...current,
+                    google_place_id: googlePlaceId,
+                  }))
+                  setFormError('')
+                }}
+              />
+              <p className="mt-1 text-[11px] text-slate-500">
+                Search for the address or venue and select the correct result. Only its Google place ID is saved.
+              </p>
             </div>
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">Host College</label>
@@ -300,6 +328,7 @@ export default function AdminEventsPage() {
               />
             </div>
           </div>
+          {formError && <p role="alert" className="text-xs font-medium text-rose-700">{formError}</p>}
           <div className="flex justify-end gap-2">
             <button
               type="button"

@@ -2,10 +2,25 @@ import smtplib
 import re
 from datetime import datetime, timezone
 from email.message import EmailMessage
+from urllib.parse import urlencode
 
 from app.config import settings
 from app.database import SessionLocal
-from app.models import Notification
+from app.models import Notification, Student
+
+
+def format_event_location(event):
+    maps_url = None
+    if event.google_place_id:
+        maps_url = "https://www.google.com/maps/search/?" + urlencode({
+            "api": "1",
+            "query": event.venue,
+            "query_place_id": event.google_place_id,
+        })
+    return (
+        f"Venue: {event.venue}\n"
+        f"Google Maps: {maps_url or 'Map link unavailable'}"
+    )
 
 
 def deliver_email(notification_id, recipient: str, subject: str, body: str):
@@ -16,6 +31,10 @@ def deliver_email(notification_id, recipient: str, subject: str, body: str):
         if not all((settings.smtp_host, settings.email_from)):
             notification.delivery_status = "skipped"
             notification.failure_reason = "Email provider is not configured"
+            if notification.type == "first_login_welcome":
+                student = db.get(Student, notification.student_id)
+                if student:
+                    student.welcome_email_queued_at = None
             db.commit()
             return
         message = EmailMessage()
@@ -34,6 +53,12 @@ def deliver_email(notification_id, recipient: str, subject: str, body: str):
         except Exception:
             notification.delivery_status = "failed"
             notification.failure_reason = "SMTP delivery failed"
+        if notification.type == "first_login_welcome":
+            student = db.get(Student, notification.student_id)
+            if student:
+                student.welcome_email_queued_at = None
+                if notification.delivery_status == "sent":
+                    student.welcome_email_sent_at = notification.sent_at
         db.commit()
 
 

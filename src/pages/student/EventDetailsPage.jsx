@@ -150,6 +150,16 @@ export default function EventDetailsPage() {
                 </div>
                 <p className="mt-1.5 text-sm font-medium text-slate-900">{event.venue}</p>
                 <p className="text-xs text-slate-600">{event.college}</p>
+                {event.google_place_id && (
+                  <a
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(event.venue)}&query_place_id=${encodeURIComponent(event.google_place_id)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-block text-xs font-semibold text-orange-700 hover:text-orange-600"
+                  >
+                    Open location in Google Maps
+                  </a>
+                )}
               </div>
 
               <div className="rounded-2xl border border-white/80 bg-white/60 p-4">
