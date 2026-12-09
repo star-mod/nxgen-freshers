@@ -38,12 +38,23 @@ def analytics(admin=Depends(require_admin), db: Session = Depends(get_db)):
 
 @router.get("/registrations")
 def all_registrations(admin=Depends(require_admin), db: Session = Depends(get_db)):
-    rows = db.query(Registration, Student, Event, Attendance).join(Student, Student.id == Registration.student_id).join(Event, Event.id == Registration.event_id).outerjoin(Attendance, Attendance.registration_id == Registration.id).all()
+    rows = db.query(Registration, Student, Event, Attendance).join(
+        Student, Student.id == Registration.student_id
+    ).join(
+        Event, Event.id == Registration.event_id
+    ).outerjoin(
+        Attendance, Attendance.registration_id == Registration.id
+    ).order_by(
+        Registration.registered_at.desc()
+    ).all()
     return [{"registration_id": reg.id, "student_id": student.id, "student_name": student.full_name,
-             "student_email": student.email, "event_id": event.id, "event": {"id": event.id, "title": event.title,
-             "starts_at": event.starts_at, "venue": event.venue}, "status": reg.status.value,
+             "student_email": student.email, "student_phone": student.phone, "student_usn": student.usn,
+             "student_college": student.college_name, "student_branch": student.branch,
+             "student_academic_year": student.academic_year, "event_id": event.id,
+             "event": {"id": event.id, "title": event.title, "starts_at": event.starts_at, "venue": event.venue},
+             "intake_responses": reg.intake_responses or {}, "status": reg.status.value,
              "registered_at": reg.registered_at, "attendance_status": "attended" if attendance else "not_attended",
-             "checked_in_at": attendance.checked_in_at if attendance else None, "qr_token": None}
+             "checked_in_at": attendance.checked_in_at if attendance else None}
             for reg, student, event, attendance in rows]
 
 

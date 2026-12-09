@@ -39,10 +39,3 @@ def require_admin(principal=Depends(current_principal)):
     if role != Role.admin:
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Admin access required")
     return user
-
-
-def require_scanner(principal=Depends(current_principal)):
-    user, role = principal
-    if role not in (Role.admin, Role.coordinator):
-        raise HTTPException(status.HTTP_403_FORBIDDEN, "Coordinator access required")
-    return user

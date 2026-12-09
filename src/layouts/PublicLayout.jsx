@@ -8,7 +8,7 @@ export default function PublicLayout() {
   const [open, setOpen] = useState(false)
   const { isAuthenticated, user } = useAuth()
 
-  const homePath = user?.role === 'student' ? '/dashboard' : '/admin'
+  const homePath = user?.role === 'student' ? '/dashboard' : user?.role === 'admin' ? '/admin' : '/'
 
   return (
     <div className="min-h-screen flex flex-col text-slate-900">

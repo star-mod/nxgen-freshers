@@ -283,7 +283,7 @@ export const mockService = {
       ...reg,
       attendance_status: 'attended',
       checked_in_at: new Date().toISOString(),
-      checked_in_by: scannerUser?.full_name || 'Coordinator',
+      checked_in_by: scannerUser?.full_name || 'Admin',
     }
     saveDb(db)
     const event = db.events.find((e) => e.id === reg.event_id)

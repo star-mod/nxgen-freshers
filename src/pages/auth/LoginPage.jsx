@@ -32,8 +32,6 @@ export default function LoginPage() {
         navigate(fromPath, { replace: true })
       } else if (user.role === 'admin') {
         navigate('/admin', { replace: true })
-      } else if (user.role === 'coordinator') {
-        navigate('/admin/attendance', { replace: true })
       } else if (!user.profile_completed) {
         navigate('/profile-setup', { replace: true })
       } else {
@@ -60,7 +58,7 @@ export default function LoginPage() {
           </h1>
           <p className="mt-1 text-sm text-slate-600">
             {isAdminLogin
-              ? 'Sign in with your administrator or coordinator account to manage events and attendance.'
+              ? 'Sign in to manage events, review student registrations, and record attendance.'
               : 'Sign in to access your Prerana events, QR tickets, and certificates.'}
           </p>
         </div>
@@ -143,13 +141,6 @@ export default function LoginPage() {
                   className="rounded-lg border border-white/80 bg-white/70 px-2 py-1.5 text-xs font-semibold text-orange-700 hover:bg-white"
                 >
                   Student
-                </button>
-                <button
-                  type="button"
-                  onClick={() => fillDemoAccount('coordinator@nxgenvarsity.in')}
-                  className="rounded-lg border border-white/80 bg-white/70 px-2 py-1.5 text-xs font-semibold text-rose-700 hover:bg-white"
-                >
-                  Coordinator
                 </button>
                 <button
                   type="button"

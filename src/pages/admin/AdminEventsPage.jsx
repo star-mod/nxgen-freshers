@@ -104,6 +104,8 @@ export default function AdminEventsPage() {
         student_phone: r.student_phone || r.intake_responses?.phone || '',
         student_usn: r.student_usn,
         college: r.student_college,
+        branch: r.student_branch,
+        academic_year: r.student_academic_year,
         status: r.status,
         attendance_status: r.attendance_status,
         why_join: r.intake_responses?.why_join || '',
@@ -113,6 +115,7 @@ export default function AdminEventsPage() {
         learning_style: r.intake_responses?.learning_style || '',
         heard_from: r.intake_responses?.heard_from || '',
         expectations: r.intake_responses?.expectations || '',
+        all_intake_responses: JSON.stringify(r.intake_responses || {}),
         registered_at: r.registered_at,
       }))
     if (rows.length === 0) {
@@ -447,23 +450,26 @@ export default function AdminEventsPage() {
                     <tr key={r.registration_id}>
                       <td className="py-2.5 pr-4 font-semibold text-slate-900">
                         {r.student_name}
+                        <div className="font-normal text-[11px] text-slate-500">{r.student_email}</div>
                         <div className="font-normal text-[11px] text-slate-500">{r.student_phone || r.intake_responses?.phone}</div>
                       </td>
                       <td className="py-2.5 pr-4 font-mono text-slate-700">{r.student_usn}</td>
-                      <td className="py-2.5 pr-4 text-slate-700">{r.student_college}</td>
+                      <td className="py-2.5 pr-4 text-slate-700">
+                        {r.student_college}
+                        <div className="text-[11px] text-slate-500">
+                          {[r.student_branch, r.student_academic_year].filter(Boolean).join(' · ')}
+                        </div>
+                      </td>
                       <td className="py-2.5 pr-4"><StatusBadge status={r.status} /></td>
                       <td className="py-2.5 pr-4"><StatusBadge status={r.attendance_status} /></td>
                       <td className="py-2.5 pr-4 text-slate-700 max-w-xs">
                         {r.intake_responses ? (
                           <div className="space-y-0.5 text-[11px]">
-                            <div><span className="font-semibold">Why:</span> {r.intake_responses.why_join}</div>
-                            <div><span className="font-semibold">Prior:</span> {r.intake_responses.prior_knowledge}</div>
-                            <div><span className="font-semibold">Topics:</span> {r.intake_responses.topics_to_learn}</div>
-                            <div>
-                              <span className="font-semibold">Level:</span> {r.intake_responses.experience_level}
-                              {r.intake_responses.learning_style ? ` · ${r.intake_responses.learning_style}` : ''}
-                            </div>
-                            <div><span className="font-semibold">Source:</span> {r.intake_responses.heard_from}</div>
+                            {Object.entries(r.intake_responses).map(([field, value]) => (
+                              <div key={field}>
+                                <span className="font-semibold capitalize">{field.replaceAll('_', ' ')}:</span> {value || '—'}
+                              </div>
+                            ))}
                           </div>
                         ) : (
                           <span className="text-slate-400">—</span>

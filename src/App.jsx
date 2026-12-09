@@ -64,11 +64,11 @@ export default function App() {
         <Route path="/profile-setup" element={<ProfileSetupPage />} />
       </Route>
 
-      {/* Admin & Coordinator protected routes */}
+      {/* Admin protected routes */}
       <Route
         path="/admin"
         element={
-          <ProtectedRoute allowedRoles={['admin', 'coordinator']}>
+          <ProtectedRoute allowedRoles={['admin']}>
             <AdminLayout />
           </ProtectedRoute>
         }

@@ -30,7 +30,7 @@ This contract is implemented by the FastAPI backend and consumed by the React se
 | DELETE | /registrations/{id} | Cancel if permitted | Owner/admin |
 | GET | /registrations/{id}/ticket | Ticket payload/image | Owner/admin |
 | GET | /registrations/{id}/ticket/qr.png | Fresh QR ticket image | Owner |
-| POST | /attendance/check-in | Validate QR/check in | Coordinator/admin |
+| POST | /attendance/check-in | Validate QR/check in | Admin |
 | POST | /events/{id}/feedback | Submit feedback | Attended student |
 | GET | /certificates/me | Own certificates | Student |
 | GET | /certificates/{verification_id}/verify | Verify certificate | Public/minimal |
@@ -59,6 +59,8 @@ The RSVP token is returned at registration. Fetching the ticket JSON or QR image
 ```
 
 Admin event creation requires an admin-authored `venue` label and a `google_place_id` selected through Google Maps. Only the place ID is persisted; Maps directions links are generated from it when displayed or emailed. RSVP and waitlist emails include the venue label and Google Maps link.
+
+Admins can read `/admin/registrations`, which includes student profile fields and all RSVP intake responses, and use `/attendance/check-in` to record attendance. Student accounts cannot access admin or attendance endpoints.
 
 ## Frontend behavior
 
