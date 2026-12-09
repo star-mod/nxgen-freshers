@@ -17,6 +17,8 @@ Apply database changes with `alembic upgrade head`. Development can create missi
 
 The backend sends student welcome emails once after the first successful login and includes the admin-authored venue label and Google Maps directions link in RSVP and waitlist emails. Event records persist only the Google place ID; the directions link is generated when needed, and Google-provided names and addresses are not stored. Email delivery uses the configured SMTP sender. Configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, and `EMAIL_FROM` in the backend deployment environment. Without a configured sender, welcome email delivery is skipped; configure SMTP before students sign in. The first-login welcome email is retried on a later login if SMTP delivery fails.
 
+To send through the admin's Gmail account, enable 2-Step Verification and create a Google App Password. Set `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=587`, and use that Gmail address for `SMTP_USERNAME` and `EMAIL_FROM`; put the App Password in `SMTP_PASSWORD`. Do not use the Gmail sign-in password. The portal admin password and Gmail App Password are separate credentials. Put these values in local `.env` for development and in the backend service's Render environment settings for production; never commit either secret.
+
 The frontend event editor uses Google Places Autocomplete, restricted to India, to select an event location. Keep the widget's Google attribution visible. Enable Maps JavaScript API and Places API (New) in Google Cloud, then set `VITE_GOOGLE_MAPS_API_KEY` in the frontend build environment. Restrict the key by HTTP referrer to the production site and local development origin; do not commit a key to the repository.
 
 ## Admin login
