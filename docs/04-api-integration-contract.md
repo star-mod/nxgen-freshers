@@ -60,6 +60,8 @@ The RSVP token is returned at registration. Fetching the ticket JSON or QR image
 
 Admin event creation requires an admin-authored `venue` label and a `google_place_id` selected through Google Maps. Only the place ID is persisted; Maps directions links are generated from it when displayed or emailed. RSVP and waitlist emails include the venue label and Google Maps link.
 
+Admins and coordinators can read `/admin/registrations`, which includes student profile fields and all RSVP intake responses. Coordinators can use `/attendance/check-in` to record attendance, but event creation and other admin-management endpoints remain admin-only.
+
 ## Frontend behavior
 
 Centralize Axios configuration, auth headers and error normalization. On 401, clear session and route to login; on 403, explain access denial. Show business states such as full, closed and duplicate registration. Keep mocks behind the same service interfaces as live calls. Backend seat counts/statuses are authoritative.

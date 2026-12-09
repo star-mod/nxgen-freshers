@@ -17,6 +17,8 @@ export default function LoginPage() {
 
   const sessionExpired = searchParams.get('reason') === 'session_expired'
   const isAdminLogin = searchParams.get('role') === 'admin'
+  const isCoordinatorLogin = searchParams.get('role') === 'coordinator'
+  const isStaffLogin = isAdminLogin || isCoordinatorLogin
   const fromPath = location.state?.from?.pathname
 
   const handleSubmit = async (e) => {
@@ -56,12 +58,18 @@ export default function LoginPage() {
         <div className="mb-8 text-center">
           <BrandLogo to="/" />
           <h1 className="mt-5 font-display text-2xl font-bold text-slate-900">
-            {isAdminLogin ? 'Admin Portal Login' : 'Welcome back'}
+            {isAdminLogin
+              ? 'Admin Portal Login'
+              : isCoordinatorLogin
+                ? 'Coordinator Portal Login'
+                : 'Welcome back'}
           </h1>
           <p className="mt-1 text-sm text-slate-600">
             {isAdminLogin
-              ? 'Sign in with your administrator or coordinator account to manage events and attendance.'
-              : 'Sign in to access your Prerana events, QR tickets, and certificates.'}
+              ? 'Sign in to manage events, review student registrations, and oversee attendance.'
+              : isCoordinatorLogin
+                ? 'Sign in to review student registrations and record event attendance. Workshop management is admin-only.'
+                : 'Sign in to access your Prerana events, QR tickets, and certificates.'}
           </p>
         </div>
 
@@ -102,7 +110,7 @@ export default function LoginPage() {
                 <label htmlFor="login-password" className="block text-xs font-semibold text-slate-700">
                   Password
                 </label>
-                {!isAdminLogin && (
+                {!isStaffLogin && (
                   <Link to="/forgot-password" className="text-xs font-medium text-orange-700 hover:text-orange-600">
                     Forgot password?
                   </Link>
@@ -131,7 +139,7 @@ export default function LoginPage() {
             </button>
           </form>
 
-          {USE_MOCKS && !isAdminLogin && (
+          {USE_MOCKS && !isStaffLogin && (
             <div className="mt-6 border-t border-white/60 pt-5">
               <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-2.5">
                 Demo Mode Quick-Fill
@@ -162,9 +170,9 @@ export default function LoginPage() {
             </div>
           )}
 
-          {isAdminLogin ? (
+          {isStaffLogin ? (
             <p className="mt-6 text-center text-xs text-slate-600">
-              Admin accounts are provisioned by the portal administrator. Contact them if you need access.
+              Staff accounts are provisioned by the portal administrator. Contact them if you need access.
             </p>
           ) : (
             <p className="mt-6 text-center text-xs text-slate-600">

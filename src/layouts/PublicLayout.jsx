@@ -8,7 +8,8 @@ export default function PublicLayout() {
   const [open, setOpen] = useState(false)
   const { isAuthenticated, user } = useAuth()
 
-  const homePath = user?.role === 'student' ? '/dashboard' : '/admin'
+  const homePath =
+    user?.role === 'student' ? '/dashboard' : user?.role === 'coordinator' ? '/admin/attendance' : '/admin'
 
   return (
     <div className="min-h-screen flex flex-col text-slate-900">
@@ -43,6 +44,12 @@ export default function PublicLayout() {
                   className="rounded-xl px-4 py-2 text-sm font-semibold text-orange-700 hover:bg-white/70"
                 >
                   Admin Login
+                </Link>
+                <Link
+                  to="/login?role=coordinator"
+                  className="rounded-xl px-4 py-2 text-sm font-semibold text-rose-700 hover:bg-white/70"
+                >
+                  Coordinator Login
                 </Link>
                 <Link
                   to="/login"
@@ -95,6 +102,13 @@ export default function PublicLayout() {
                     className="flex-1 text-center rounded-xl border border-orange-300 bg-white/70 px-3 py-2 text-xs font-semibold text-orange-700"
                   >
                     Admin Login
+                  </Link>
+                  <Link
+                    to="/login?role=coordinator"
+                    onClick={() => setOpen(false)}
+                    className="flex-1 text-center rounded-xl border border-rose-300 bg-white/70 px-3 py-2 text-[10px] font-semibold text-rose-700"
+                  >
+                    Coordinator
                   </Link>
                   <Link
                     to="/login"

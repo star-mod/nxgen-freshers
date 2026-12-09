@@ -5,6 +5,8 @@ import { useAuth } from '../hooks/useAuth'
 export default function ProtectedRoute({ children, allowedRoles }) {
   const { isAuthenticated, user } = useAuth()
   const location = useLocation()
+  const homePath =
+    user?.role === 'student' ? '/dashboard' : user?.role === 'coordinator' ? '/admin/attendance' : '/admin'
 
   if (!isAuthenticated) {
     return <Navigate to="/login" state={{ from: location }} replace />
@@ -23,7 +25,7 @@ export default function ProtectedRoute({ children, allowedRoles }) {
           </p>
           <div className="mt-6 flex justify-center gap-3">
             <Link
-              to={user?.role === 'student' ? '/dashboard' : '/admin'}
+              to={homePath}
               className="rounded-xl bg-orange-600 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-500 shadow-md shadow-orange-500/20"
             >
               Go to my home

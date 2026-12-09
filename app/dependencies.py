@@ -41,8 +41,8 @@ def require_admin(principal=Depends(current_principal)):
     return user
 
 
-def require_scanner(principal=Depends(current_principal)):
+def require_staff(principal=Depends(current_principal)):
     user, role = principal
     if role not in (Role.admin, Role.coordinator):
-        raise HTTPException(status.HTTP_403_FORBIDDEN, "Coordinator access required")
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Staff access required")
     return user

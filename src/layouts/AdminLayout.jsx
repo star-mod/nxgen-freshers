@@ -24,7 +24,7 @@ export default function AdminLayout() {
   const navItems = [
     ...(isAdmin ? [{ to: '/admin', label: 'Overview & Analytics', icon: BarChart3, end: true }] : []),
     ...(isAdmin ? [{ to: '/admin/events', label: 'Events & Registrations', icon: CalendarCog }] : []),
-    { to: '/admin/attendance', label: 'QR Attendance Scanner', icon: QrCode },
+    { to: '/admin/attendance', label: 'Attendance & Registrations', icon: QrCode },
     ...(isAdmin ? [{ to: '/admin/feedback', label: 'Feedback Reports', icon: MessageSquareText }] : []),
     ...(isAdmin ? [{ to: '/admin/certificates', label: 'Certificates', icon: Award }] : []),
     ...(isAdmin ? [{ to: '/admin/notifications', label: 'Notifications', icon: Bell }] : []),

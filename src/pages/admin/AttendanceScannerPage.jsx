@@ -11,6 +11,7 @@ export default function AttendanceScannerPage() {
   const [checking, setChecking] = useState(false)
   const [result, setResult] = useState(null)
   const [error, setError] = useState('')
+  const [listError, setListError] = useState('')
   const [recentRegs, setRecentRegs] = useState([])
 
   const [cameraActive, setCameraActive] = useState(false)
@@ -20,11 +21,13 @@ export default function AttendanceScannerPage() {
   const scanTimerRef = useRef(null)
 
   const loadRecent = async () => {
+    setListError('')
     try {
       const list = await adminService.getRegistrations()
-      setRecentRegs(list.filter((r) => r.status === 'confirmed'))
-    } catch {
-      // ignore
+      setRecentRegs(list)
+    } catch (err) {
+      setRecentRegs([])
+      setListError(err.detail || 'Could not load student registrations.')
     }
   }
 
@@ -205,25 +208,71 @@ export default function AttendanceScannerPage() {
       </form>
 
       <div className="glass-panel rounded-3xl p-6">
-        <h2 className="font-display text-lg font-bold text-slate-900 mb-4">
-          Confirmed Tickets &amp; Check-In Status
+        <h2 className="font-display text-lg font-bold text-slate-900">
+          Student Registrations &amp; Attendance
         </h2>
-        <div className="space-y-2.5">
+        <p className="mt-1 mb-4 text-xs text-slate-600">
+          Review student profiles and RSVP answers. Coordinators can record attendance; workshop management is admin-only.
+        </p>
+        {listError && (
+          <div role="alert" className="mb-4 rounded-xl border border-rose-300 bg-rose-50/90 p-3 text-xs text-rose-700">
+            {listError}
+          </div>
+        )}
+        {recentRegs.length === 0 && !listError ? (
+          <p className="text-sm text-slate-600">No student registrations yet.</p>
+        ) : (
+          <div className="space-y-2.5">
           {recentRegs.map((r) => (
             <div
               key={r.registration_id}
-              className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-2xl border border-white/80 bg-white/60 p-3.5 text-xs"
+              className="rounded-2xl border border-white/80 bg-white/60 p-3.5 text-xs"
             >
-              <div>
-                <div className="font-semibold text-slate-900">{r.student_name}</div>
-                <div className="text-slate-600">
-                  {r.event?.title || r.event_id} · Registration {String(r.registration_id).slice(0, 8)}
+              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+                <div>
+                  <div className="font-semibold text-slate-900">{r.student_name}</div>
+                  <div className="text-slate-600">{r.event?.title || r.event_id}</div>
+                  <div className="text-[11px] text-slate-500">
+                    Registration {String(r.registration_id).slice(0, 8)} · {formatDateTime(r.registered_at)}
+                  </div>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <StatusBadge status={r.status} />
+                  <StatusBadge status={r.attendance_status} />
                 </div>
               </div>
-              <StatusBadge status={r.attendance_status} />
+              <details className="mt-3 border-t border-white/80 pt-2">
+                <summary className="cursor-pointer font-semibold text-orange-700">
+                  View student details and RSVP answers
+                </summary>
+                <div className="mt-2 grid gap-2 text-slate-700 sm:grid-cols-2">
+                  {[
+                    ['Email', r.student_email],
+                    ['Phone', r.student_phone],
+                    ['USN', r.student_usn],
+                    ['College', r.student_college],
+                    ['Branch', r.student_branch],
+                    ['Academic year', r.student_academic_year],
+                  ].map(([label, value]) => value && (
+                    <div key={label}>
+                      <span className="font-semibold">{label}:</span> {value}
+                    </div>
+                  ))}
+                </div>
+                {Object.keys(r.intake_responses || {}).length > 0 && (
+                  <div className="mt-2 space-y-1 break-words text-slate-700">
+                    {Object.entries(r.intake_responses).map(([field, value]) => (
+                      <div key={field}>
+                        <span className="font-semibold capitalize">{field.replaceAll('_', ' ')}:</span> {value || '—'}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </details>
             </div>
           ))}
-        </div>
+          </div>
+        )}
       </div>
     </div>
   )
