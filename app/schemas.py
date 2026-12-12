@@ -178,8 +178,17 @@ class FeedbackCreate(BaseModel):
     relevance: str | None = Field(default=None, max_length=80)
 
 
-class IssueCertificateRequest(BaseModel):
-    registration_id: uuid.UUID
+class CertificatePreviewRequest(BaseModel):
+    x_position: float = Field(ge=0, le=1)
+    y_position: float = Field(ge=0, le=1)
+    sample_name: str = Field(default="Sample Student", min_length=2, max_length=160)
+    font_size: int = Field(default=28, ge=10, le=48)
+
+
+class SendCertificatesRequest(BaseModel):
+    x_position: float = Field(ge=0, le=1)
+    y_position: float = Field(ge=0, le=1)
+    font_size: int = Field(default=28, ge=10, le=48)
 
 
 class AnnouncementCreate(BaseModel):

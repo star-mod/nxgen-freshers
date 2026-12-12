@@ -23,7 +23,7 @@ def format_event_location(event):
     )
 
 
-def deliver_email(notification_id, recipient: str, subject: str, body: str):
+def deliver_email(notification_id, recipient: str, subject: str, body: str, attachments=None):
     with SessionLocal() as db:
         notification = db.get(Notification, notification_id)
         if not notification:
@@ -42,9 +42,17 @@ def deliver_email(notification_id, recipient: str, subject: str, body: str):
         message["To"] = recipient
         message["Subject"] = subject
         message.set_content(body)
+        for filename, content, content_type in attachments or []:
+            maintype, subtype = content_type.split("/", 1)
+            message.add_attachment(content, maintype=maintype, subtype=subtype, filename=filename)
         try:
             with smtplib.SMTP(settings.smtp_host, settings.smtp_port, timeout=15) as smtp:
-                smtp.starttls()
+                smtp.ehlo()
+                if smtp.has_extn("starttls"):
+                    smtp.starttls()
+                    smtp.ehlo()
+                elif settings.smtp_username:
+                    raise RuntimeError("Authenticated SMTP requires STARTTLS")
                 if settings.smtp_username:
                     smtp.login(settings.smtp_username, settings.smtp_password or "")
                 smtp.send_message(message)
@@ -62,12 +70,12 @@ def deliver_email(notification_id, recipient: str, subject: str, body: str):
         db.commit()
 
 
-def queue_email(background_tasks, db, *, student_id, event_id, recipient: str, notification_type: str, subject: str, body: str):
+def queue_email(background_tasks, db, *, student_id, event_id, recipient: str, notification_type: str, subject: str, body: str, attachments=None):
     safe_body = re.sub(r"([?&]token=)[^&\s]+", r"\1[redacted]", body)
     notification = Notification(student_id=student_id, event_id=event_id, type=notification_type, title=subject,
                                 message=safe_body, channel="email", delivery_status="pending")
     db.add(notification)
     db.commit()
     db.refresh(notification)
-    background_tasks.add_task(deliver_email, notification.id, recipient, subject, body)
+    background_tasks.add_task(deliver_email, notification.id, recipient, subject, body, attachments)
     return notification

@@ -1,7 +1,7 @@
 import axios from 'axios'
 import { normalizeApiError } from '../utils/format'
 
-export const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
+export const API_BASE_URL = import.meta.env.VITE_API_URL ?? (import.meta.env.PROD ? '' : 'http://localhost:8000')
 export const USE_MOCKS = (import.meta.env.VITE_USE_MOCKS ?? 'true') !== 'false'
 
 const TOKEN_KEY = 'nxgen_prerana_token'

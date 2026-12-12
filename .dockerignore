@@ -1,0 +1,13 @@
+.git
+.github
+.vscode
+.venv
+node_modules
+dist
+storage
+**/__pycache__
+**/*.py[cod]
+**/.env
+**/.env.*
+!.env.example
+.DS_Store

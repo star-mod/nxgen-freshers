@@ -100,6 +100,35 @@ class EmailWorkflowTests(unittest.TestCase):
         self.assertIn("query_place_id=ChIJexample", details)
         self.assertNotIn("Bull Temple Road", details)
 
+    def test_certificate_email_attaches_personalized_pdf(self):
+        notification = Notification(
+            student_id=self.student.id,
+            type="certificate_attached",
+            title="Your certificate",
+            delivery_status="pending",
+        )
+        self.session.add(notification)
+        self.session.commit()
+        self.session.refresh(notification)
+        smtp = MagicMock()
+        smtp.__enter__.return_value = smtp
+        with patch("app.services.email.SessionLocal", side_effect=self.session_factory):
+            with patch("app.services.email.smtplib.SMTP", return_value=smtp):
+                deliver_email(
+                    notification.id,
+                    self.student.email,
+                    notification.title,
+                    "Your certificate is attached.",
+                    attachments=[("certificate-demo.pdf", b"%PDF-demo", "application/pdf")],
+                )
+
+        sent_message = smtp.send_message.call_args.args[0]
+        attachment = list(sent_message.iter_attachments())[0]
+        self.assertEqual(attachment.get_filename(), "certificate-demo.pdf")
+        self.assertEqual(attachment.get_payload(decode=True), b"%PDF-demo")
+        self.session.refresh(notification)
+        self.assertEqual(notification.delivery_status, "sent")
+
     def test_new_events_require_a_selected_maps_location(self):
         with self.assertRaises(ValueError):
             EventCreate(
