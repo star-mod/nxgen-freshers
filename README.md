@@ -8,6 +8,8 @@ Campus events portal for student event discovery, RSVP, QR attendance, feedback 
 - `app/` — FastAPI backend service.
 - `migrations/` — Alembic database migrations.
 - `backend/README.md` — backend setup and current implementation status.
+- `DEPLOYMENT.md` — short AWS demo deployment overview.
+- `deploy/aws/` — isolated Docker Compose setup and host deployment guide for the AWS demo.
 
 ## Local development
 

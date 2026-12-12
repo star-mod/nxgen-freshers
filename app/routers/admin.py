@@ -1,23 +1,16 @@
 import csv
 import io
-import os
-import secrets
 import uuid
-from datetime import datetime, timezone
-from pathlib import Path
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
 from fastapi.responses import StreamingResponse
 from sqlalchemy import func
 from sqlalchemy.orm import Session
-from reportlab.lib.pagesizes import landscape, letter
-from reportlab.pdfgen import canvas
 
-from app.config import settings
 from app.database import get_db
 from app.dependencies import require_admin
 from app.models import Attendance, Certificate, Event, Feedback, Registration, RegistrationStatus, Student
-from app.schemas import AnnouncementCreate, IssueCertificateRequest
+from app.schemas import AnnouncementCreate
 from app.services.email import queue_email
 
 router = APIRouter(prefix="/admin", tags=["admin"])
@@ -96,36 +89,6 @@ def all_certificates(admin=Depends(require_admin), db: Session = Depends(get_db)
              "event_id": event.id, "event_title": event.title, "college": student.college_name,
              "verification_id": cert.verification_id, "issued_at": cert.issued_at, "status": "issued"}
             for cert, student, event in rows]
-
-
-@router.post("/certificates/issue", status_code=201)
-def issue_certificate(data: IssueCertificateRequest, background_tasks: BackgroundTasks, admin=Depends(require_admin), db: Session = Depends(get_db)):
-    registration = db.query(Registration).filter_by(id=data.registration_id).first()
-    if not registration or not db.query(Attendance).filter_by(registration_id=registration.id).first():
-        raise HTTPException(409, "Certificate requires an attended registration")
-    event = db.get(Event, registration.event_id)
-    if event.ends_at > datetime.now(timezone.utc):
-        raise HTTPException(409, "Certificates can be issued after the event ends")
-    certificate = db.query(Certificate).filter_by(student_id=registration.student_id, event_id=registration.event_id).first()
-    if not certificate:
-        student = db.get(Student, registration.student_id)
-        verification_id = secrets.token_urlsafe(18)
-        file_path = os.path.join(settings.certificate_dir, f"{verification_id}.pdf")
-        Path(file_path).parent.mkdir(parents=True, exist_ok=True)
-        page = landscape(letter); width, height = page
-        pdf = canvas.Canvas(file_path, pagesize=page)
-        pdf.setFont("Helvetica-Bold", 28); pdf.drawCentredString(width / 2, height - 130, "Certificate of Participation")
-        pdf.setFont("Helvetica", 16); pdf.drawCentredString(width / 2, height - 200, "This certifies that")
-        pdf.setFont("Helvetica-Bold", 24); pdf.drawCentredString(width / 2, height - 245, student.full_name)
-        pdf.setFont("Helvetica", 15); pdf.drawCentredString(width / 2, height - 295, f"attended {event.title}")
-        pdf.setFont("Helvetica", 10); pdf.drawCentredString(width / 2, 60, f"Verification ID: {verification_id}"); pdf.save()
-        certificate = Certificate(student_id=student.id, event_id=event.id, file_path=file_path, verification_id=verification_id)
-        db.add(certificate); db.commit(); db.refresh(certificate)
-        queue_email(background_tasks, db, student_id=student.id, event_id=event.id, recipient=student.email,
-                    notification_type="certificate_available", subject=f"Certificate available: {event.title}",
-                    body=f"Your certificate for {event.title} is ready in the student portal.")
-    return {"id": certificate.id, "student_id": certificate.student_id, "event_id": certificate.event_id,
-            "verification_id": certificate.verification_id, "status": "issued"}
 
 
 @router.post("/notifications", status_code=202)

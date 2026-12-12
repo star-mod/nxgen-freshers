@@ -17,8 +17,9 @@ export default function AttendanceScannerPage() {
   const [cameraActive, setCameraActive] = useState(false)
   const [cameraMessage, setCameraMessage] = useState('')
   const videoRef = useRef(null)
-  const streamRef = useRef(null)
-  const scanTimerRef = useRef(null)
+  const scannerControlsRef = useRef(null)
+  const scanLockRef = useRef(false)
+  const cameraRunRef = useRef(0)
 
   const loadRecent = async () => {
     setListError('')
@@ -37,14 +38,12 @@ export default function AttendanceScannerPage() {
   }, [])
 
   const stopCamera = () => {
-    if (scanTimerRef.current) {
-      window.clearInterval(scanTimerRef.current)
-      scanTimerRef.current = null
-    }
-    if (streamRef.current) {
-      streamRef.current.getTracks().forEach((t) => t.stop())
-      streamRef.current = null
-    }
+    cameraRunRef.current += 1
+    scannerControlsRef.current?.stop()
+    scannerControlsRef.current = null
+    const stream = videoRef.current?.srcObject
+    stream?.getTracks?.().forEach((track) => track.stop())
+    if (videoRef.current) videoRef.current.srcObject = null
     setCameraActive(false)
   }
 
@@ -74,40 +73,31 @@ export default function AttendanceScannerPage() {
       return
     }
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: 'environment' },
-      })
-      streamRef.current = stream
+      const runId = ++cameraRunRef.current
+      scanLockRef.current = false
       setCameraActive(true)
-      setTimeout(() => {
-        if (videoRef.current) {
-          videoRef.current.srcObject = stream
-        }
-      }, 50)
+      const { BrowserQRCodeReader } = await import('@zxing/browser')
+      // Let React mount the video element before ZXing requests and attaches the camera stream.
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+      if (runId !== cameraRunRef.current) return
+      if (!videoRef.current) throw new Error('Camera preview could not be initialized.')
 
-      if ('BarcodeDetector' in window) {
-        const detector = new window.BarcodeDetector({ formats: ['qr_code'] })
-        scanTimerRef.current = window.setInterval(async () => {
-          if (!videoRef.current || videoRef.current.readyState < 2) return
-          try {
-            const codes = await detector.detect(videoRef.current)
-            if (codes.length > 0 && codes[0].rawValue) {
-              const detected = codes[0].rawValue
-              setToken(detected)
-              stopCamera()
-              processCheckIn(detected)
-            }
-          } catch {
-            // ignore transient frame errors
-          }
-        }, 450)
-      } else {
-        setCameraMessage(
-          'Live camera preview is active, but automatic QR decoding requires Chrome/Edge BarcodeDetector. You can still enter the token manually below.'
-        )
+      const reader = new BrowserQRCodeReader()
+      const controls = await reader.decodeFromVideoDevice(undefined, videoRef.current, (result) => {
+        const detected = result?.getText()?.trim()
+        if (!detected || scanLockRef.current) return
+        scanLockRef.current = true
+        setToken(detected)
+        stopCamera()
+        processCheckIn(detected)
+      })
+      if (runId !== cameraRunRef.current) {
+        controls.stop()
+        return
       }
+      scannerControlsRef.current = controls
     } catch {
-      setCameraMessage('Camera permission denied or unavailable. Use the manual token input below.')
+      setCameraMessage('Could not start the camera scanner. Allow camera access and try again, or enter the ticket token manually.')
       stopCamera()
     }
   }

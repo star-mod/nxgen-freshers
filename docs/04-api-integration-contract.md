@@ -39,7 +39,11 @@ This contract is implemented by the FastAPI backend and consumed by the React se
 | GET | /admin/registrations | Admin registration list | Admin |
 | GET | /admin/feedback | Feedback report | Admin |
 | GET | /admin/certificates | Certificate list | Admin |
-| POST | /admin/certificates/issue | Issue certificate for attended registration | Admin |
+| GET | /admin/certificate-events | List workshops with checked-in attendees | Admin |
+| PUT | /admin/events/{event_id}/certificate-template | Upload/replace single-page PDF template | Admin |
+| GET | /admin/events/{event_id}/certificate-template | Download the current template PDF | Admin |
+| POST | /admin/events/{event_id}/certificate-template/preview | Return a sample PDF with the name at the selected normalized position and font size | Admin |
+| POST | /admin/events/{event_id}/certificates/send | Generate and email personalized PDFs to checked-in attendees using the approved name position and font size | Admin |
 | POST | /admin/notifications | Broadcast an announcement | Admin |
 
 ## RSVP response

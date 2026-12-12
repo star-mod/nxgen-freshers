@@ -1,6 +1,8 @@
 import apiClient, { USE_MOCKS } from './apiClient'
 import { mockService } from './mockService'
 
+const mockCertificateTemplates = new Map()
+
 export const authService = {
   login: async (payload) => {
     if (USE_MOCKS) return mockService.login(payload)
@@ -171,9 +173,73 @@ export const adminService = {
     const { data } = await apiClient.get('/admin/certificates')
     return data
   },
-  issueCertificate: async (regId) => {
-    if (USE_MOCKS) return mockService.issueCertificateForRegistration(regId)
-    const { data } = await apiClient.post('/admin/certificates/issue', { registration_id: regId })
+  getCertificateEvents: async () => {
+    if (USE_MOCKS) {
+      const registrations = await mockService.getAllRegistrations()
+      const byEvent = new Map()
+      registrations.filter((row) => row.attendance_status === 'attended').forEach((row) => {
+        const existing = byEvent.get(row.event_id) || {
+          id: row.event_id,
+          title: row.event?.title || row.event_id,
+          ends_at: row.event?.ends_at || row.event?.starts_at,
+          attendee_count: 0,
+          issued_count: 0,
+          sendable_count: 0,
+          eligible: true,
+        }
+        existing.attendee_count += 1
+        byEvent.set(row.event_id, existing)
+      })
+      const issued = await mockService.getAllCertificates()
+      issued.forEach((cert) => {
+        const event = byEvent.get(cert.event_id)
+        if (event) event.issued_count += 1
+      })
+      byEvent.forEach((event) => { event.sendable_count = Math.max(0, event.attendee_count - event.issued_count) })
+      return [...byEvent.values()]
+    }
+    const { data } = await apiClient.get('/admin/certificate-events')
+    return data
+  },
+  getCertificateTemplate: async (eventId) => {
+    if (USE_MOCKS) {
+      const file = mockCertificateTemplates.get(eventId)
+      return file ? { file, nameFontSize: 28 } : null
+    }
+    const { data, headers } = await apiClient.get(`/admin/events/${eventId}/certificate-template`, { responseType: 'blob' })
+    return { file: data, nameFontSize: Number(headers['x-certificate-name-font-size']) || 28 }
+  },
+  uploadCertificateTemplate: async (eventId, file) => {
+    if (USE_MOCKS) {
+      mockCertificateTemplates.set(eventId, file)
+      return { file_name: file.name }
+    }
+    const form = new FormData()
+    form.append('file', file)
+    const { data } = await apiClient.put(`/admin/events/${eventId}/certificate-template`, form, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    })
+    return data
+  },
+  previewCertificate: async (eventId, payload) => {
+    if (USE_MOCKS) return mockCertificateTemplates.get(eventId)
+    const { data } = await apiClient.post(`/admin/events/${eventId}/certificate-template/preview`, payload, { responseType: 'blob' })
+    return data
+  },
+  sendCertificates: async (eventId, payload) => {
+    if (USE_MOCKS) {
+      const registrations = await mockService.getAllRegistrations()
+      const attendees = registrations.filter((row) => row.event_id === eventId && row.attendance_status === 'attended')
+      let generated = 0
+      for (const registration of attendees) {
+        const before = (await mockService.getAllCertificates()).length
+        await mockService.issueCertificateForRegistration(registration.registration_id)
+        const after = (await mockService.getAllCertificates()).length
+        generated += Number(after > before)
+      }
+      return { generated, queued: generated, already_handled: attendees.length - generated }
+    }
+    const { data } = await apiClient.post(`/admin/events/${eventId}/certificates/send`, payload)
     return data
   },
   broadcastNotification: async (payload) => {

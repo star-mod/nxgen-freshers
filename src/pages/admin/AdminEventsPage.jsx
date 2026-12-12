@@ -6,22 +6,53 @@ import StatusBadge from '../../components/StatusBadge'
 import { adminService, eventService } from '../../services/platformService'
 import { downloadCsv, formatDateTime } from '../../utils/format'
 
-const EMPTY_FORM = {
-  title: '',
-  description: '',
-  category: 'workshop',
-  college: 'RV College of Engineering',
-  starts_at: '2027-02-10T10:00:00+05:30',
-  ends_at: '2027-02-10T16:00:00+05:30',
-  venue: '',
-  google_place_id: '',
-  organizer: 'NxGenVarsity',
-  speaker: '',
-  poster_url: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1000&q=80',
-  capacity: 100,
-  registration_deadline: '2027-02-08T23:59:00+05:30',
-  eligibility: 'Open to all 1st Year Students',
-  status: 'published',
+function toLocalDateTimeInput(value) {
+  if (!value) return ''
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return ''
+  const pad = (part) => String(part).padStart(2, '0')
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`
+}
+
+function toApiTimestamp(value) {
+  const date = new Date(value)
+  return Number.isNaN(date.getTime()) ? value : date.toISOString()
+}
+
+function shiftLocalDateTime(value, offsetMs) {
+  const date = new Date(value)
+  return Number.isNaN(date.getTime())
+    ? value
+    : toLocalDateTimeInput(new Date(date.getTime() + offsetMs))
+}
+
+function createEmptyForm() {
+  const startsAt = new Date()
+  startsAt.setDate(startsAt.getDate() + 7)
+  startsAt.setHours(10, 0, 0, 0)
+  const endsAt = new Date(startsAt)
+  endsAt.setHours(16, 0, 0, 0)
+  const registrationDeadline = new Date(startsAt)
+  registrationDeadline.setDate(registrationDeadline.getDate() - 1)
+  registrationDeadline.setHours(23, 59, 0, 0)
+
+  return {
+    title: '',
+    description: '',
+    category: 'workshop',
+    college: 'RV College of Engineering',
+    starts_at: toLocalDateTimeInput(startsAt),
+    ends_at: toLocalDateTimeInput(endsAt),
+    venue: '',
+    google_place_id: '',
+    organizer: 'NxGenVarsity',
+    speaker: '',
+    poster_url: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1000&q=80',
+    capacity: 100,
+    registration_deadline: toLocalDateTimeInput(registrationDeadline),
+    eligibility: 'Open to all 1st Year Students',
+    status: 'published',
+  }
 }
 
 export default function AdminEventsPage() {
@@ -65,12 +96,23 @@ export default function AdminEventsPage() {
       setFormError('Search Google Maps and select a place before saving the event.')
       return
     }
+    const startsAt = new Date(editing.starts_at).getTime()
+    const endsAt = new Date(editing.ends_at).getTime()
+    const registrationDeadline = new Date(editing.registration_deadline).getTime()
+    if (!Number.isFinite(startsAt) || !Number.isFinite(endsAt) || !Number.isFinite(registrationDeadline)
+      || endsAt <= startsAt || registrationDeadline > startsAt) {
+      setFormError('Set the end time after the start time, and the registration deadline at or before the start time.')
+      return
+    }
     setFormError('')
     setSaving(true)
     try {
       await adminService.saveEvent({
         ...editing,
         capacity: Number(editing.capacity),
+        starts_at: toApiTimestamp(editing.starts_at),
+        ends_at: toApiTimestamp(editing.ends_at),
+        registration_deadline: toApiTimestamp(editing.registration_deadline),
       })
       setEditing(null)
       await load()
@@ -157,7 +199,7 @@ export default function AdminEventsPage() {
           </button>
           <button
             type="button"
-            onClick={() => setEditing({ ...EMPTY_FORM })}
+            onClick={() => setEditing(createEmptyForm())}
             className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-orange-600 to-rose-500 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-orange-500/20"
           >
             <Plus className="h-4 w-4" />
@@ -253,35 +295,55 @@ export default function AdminEventsPage() {
               </div>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Start Date &amp; Time</label>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">Start Date &amp; Time *</label>
               <input
-                type="text"
+                type="datetime-local"
                 value={editing.starts_at}
-                onChange={(e) => setEditing({ ...editing, starts_at: e.target.value })}
-                placeholder="YYYY-MM-DDTHH:MM:SS+05:30"
+                onChange={(e) => {
+                  const value = e.target.value
+                  setEditing((current) => {
+                    const previousStart = new Date(current.starts_at)
+                    const nextStart = new Date(value)
+                    if (!value || Number.isNaN(previousStart.getTime()) || Number.isNaN(nextStart.getTime())) {
+                      return { ...current, starts_at: value }
+                    }
+                    const offset = nextStart.getTime() - previousStart.getTime()
+                    return {
+                      ...current,
+                      starts_at: value,
+                      ends_at: shiftLocalDateTime(current.ends_at, offset),
+                      registration_deadline: shiftLocalDateTime(current.registration_deadline, offset),
+                    }
+                  })
+                  setFormError('')
+                }}
                 className={`w-full ${inputCls}`}
+                required
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">End Date &amp; Time</label>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">End Date &amp; Time *</label>
               <input
-                type="text"
+                type="datetime-local"
                 value={editing.ends_at}
                 onChange={(e) => setEditing({ ...editing, ends_at: e.target.value })}
-                placeholder="YYYY-MM-DDTHH:MM:SS+05:30"
                 className={`w-full ${inputCls}`}
+                required
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Registration Deadline</label>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">Registration Deadline *</label>
               <input
-                type="text"
+                type="datetime-local"
                 value={editing.registration_deadline}
                 onChange={(e) => setEditing({ ...editing, registration_deadline: e.target.value })}
-                placeholder="YYYY-MM-DDTHH:MM:SS+05:30"
                 className={`w-full ${inputCls}`}
+                required
               />
             </div>
+            <p className="text-[11px] text-slate-500 sm:col-span-2">
+              Choose dates and times in your device’s local timezone.
+            </p>
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">Eligibility</label>
               <input
@@ -396,7 +458,12 @@ export default function AdminEventsPage() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setEditing(evt)}
+                  onClick={() => setEditing({
+                    ...evt,
+                    starts_at: toLocalDateTimeInput(evt.starts_at),
+                    ends_at: toLocalDateTimeInput(evt.ends_at),
+                    registration_deadline: toLocalDateTimeInput(evt.registration_deadline),
+                  })}
                   className="rounded-lg border border-white/80 bg-white/70 p-1.5 text-slate-700 hover:bg-white"
                   aria-label="Edit event"
                 >
