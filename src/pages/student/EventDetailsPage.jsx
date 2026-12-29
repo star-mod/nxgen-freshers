@@ -188,7 +188,7 @@ export default function EventDetailsPage() {
             </div>
           </div>
 
-          <aside className="rounded-3xl border border-white/90 bg-white/70 backdrop-blur-xl p-6 space-y-5 self-start shadow-sm">
+          <aside className="glass-panel rounded-3xl p-6 space-y-5 self-start">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                 Availability

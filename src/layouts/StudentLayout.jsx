@@ -35,7 +35,7 @@ export default function StudentLayout() {
 
   return (
     <div className="min-h-screen text-slate-900 flex flex-col">
-      <header className="sticky top-0 z-40 border-b border-white/60 bg-white/65 backdrop-blur-2xl shadow-sm shadow-rose-900/5">
+      <header className="glass-bar sticky top-0 z-40 border-b">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
           <BrandLogo to="/dashboard" />
 

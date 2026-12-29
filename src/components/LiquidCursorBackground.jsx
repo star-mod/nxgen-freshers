@@ -5,7 +5,7 @@ export default function LiquidCursorBackground() {
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 70% 48% at 4% 0%, rgba(148, 163, 184, 0.14), transparent 72%), radial-gradient(ellipse 48% 42% at 100% 78%, rgba(180, 155, 119, 0.09), transparent 72%), linear-gradient(145deg, #f8fafc 0%, #f5f7f8 54%, #faf9f6 100%)',
+            'radial-gradient(ellipse 72% 52% at 4% 0%, rgba(224, 242, 254, 0.72), transparent 72%), radial-gradient(ellipse 54% 48% at 100% 78%, rgba(237, 233, 254, 0.58), transparent 72%), linear-gradient(145deg, #f8fafc 0%, #f1f5f9 58%, #f8fafc 100%)',
         }}
       />
       <div

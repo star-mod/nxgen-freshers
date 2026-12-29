@@ -37,7 +37,7 @@ export default function AdminLayout() {
 
   return (
     <div className="min-h-screen text-slate-900 flex flex-col lg:flex-row">
-      <header className="lg:hidden sticky top-0 z-40 flex items-center justify-between border-b border-white/60 bg-white/65 px-4 py-3 backdrop-blur-2xl">
+      <header className="glass-bar lg:hidden sticky top-0 z-40 flex items-center justify-between border-b px-4 py-3">
         <BrandLogo to={isAdmin ? '/admin' : '/admin/attendance'} />
         <button
           type="button"
@@ -52,7 +52,7 @@ export default function AdminLayout() {
       <aside
         className={`${
           open ? 'block' : 'hidden'
-        } lg:block w-full lg:w-68 shrink-0 border-b lg:border-b-0 lg:border-r border-white/70 bg-white/55 backdrop-blur-2xl p-5 flex flex-col justify-between`}
+        } glass-bar lg:block w-full lg:w-68 shrink-0 border-b lg:border-b-0 lg:border-r border-white/70 p-5 flex flex-col justify-between`}
       >
         <div>
           <div className="hidden lg:block mb-8">
