@@ -33,13 +33,13 @@ export default function AdminLayout() {
 
   return (
     <div className="min-h-screen text-slate-900 flex flex-col lg:flex-row">
-      <header className="glass-bar lg:hidden sticky top-0 z-40 flex items-center justify-between border-b px-4 py-3">
+      <header className="glass-bar lg:hidden sticky top-3 z-40 mx-3 flex items-center justify-between rounded-2xl border px-4 py-3">
         <BrandLogo to={isAdmin ? '/admin' : '/admin/attendance'} />
       </header>
 
       <nav
         aria-label="Admin pages"
-        className="lg:hidden sticky top-20 z-30 mx-3 mt-2 overflow-x-auto rounded-2xl border border-white/80 bg-white/70 p-2 shadow-[0_8px_28px_rgba(15,23,42,0.06)] backdrop-blur-xl"
+        className="glass-bar lg:hidden sticky top-20 z-30 mx-3 mt-2 overflow-x-auto rounded-2xl border p-2"
       >
         <div className="flex w-max items-center gap-1">
           {navItems.map(({ to, label, icon: Icon, end }) => (
@@ -62,7 +62,7 @@ export default function AdminLayout() {
         </div>
       </nav>
 
-      <aside className="glass-bar hidden lg:flex w-full lg:w-68 shrink-0 border-b lg:border-b-0 lg:border-r border-white/70 p-5 flex-col justify-between">
+      <aside className="glass-bar hidden lg:sticky lg:top-5 lg:my-5 lg:ml-5 lg:h-[calc(100vh-2.5rem)] lg:flex lg:w-68 shrink-0 rounded-3xl border p-5 flex-col justify-between">
         <div>
           <div className="hidden lg:block mb-8">
             <BrandLogo to={isAdmin ? '/admin' : '/admin/attendance'} />
