@@ -179,7 +179,7 @@ export default function AdminEventsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="glass-panel flex flex-wrap items-center justify-between gap-4 rounded-3xl p-5 sm:p-6">
         <div>
           <h1 className="font-display text-2xl font-bold text-slate-900">
             Events &amp; Registrations

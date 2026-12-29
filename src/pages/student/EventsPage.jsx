@@ -67,7 +67,7 @@ export default function EventsPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-6">
-      <div>
+      <div className="glass-panel rounded-3xl p-5 sm:p-6">
         <span className="text-xs font-semibold uppercase tracking-widest text-slate-800">
           Campus Discovery
         </span>

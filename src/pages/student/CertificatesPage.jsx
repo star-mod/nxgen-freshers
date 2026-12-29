@@ -53,7 +53,7 @@ export default function CertificatesPage() {
 
   return (
     <div className="space-y-6">
-      <div>
+      <div className="glass-panel rounded-3xl p-5 sm:p-6">
         <h1 className="font-display text-2xl font-bold text-slate-900">My Certificates</h1>
         <p className="mt-1 text-sm text-slate-600">
           Download eligible certificates and share your unique verification ID.
