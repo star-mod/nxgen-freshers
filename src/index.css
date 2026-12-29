@@ -10,7 +10,7 @@
     scroll-behavior: smooth;
     font-family: var(--font-sans);
     font-feature-settings: "kern";
-    background-color: #f8fafc;
+    background-color: #e8eff7;
     color: #0f172a;
   }
 
@@ -20,7 +20,7 @@
     overflow-x: hidden;
     line-height: 1.55;
     letter-spacing: 0.002em;
-    background: linear-gradient(145deg, #f8fafc 0%, #f1f5f9 58%, #f8fafc 100%);
+    background: linear-gradient(145deg, #e8eff7 0%, #dce7f2 54%, #eaf1f8 100%);
     background-attachment: fixed;
   }
 
@@ -91,11 +91,11 @@
 }
 
 .glass-bar {
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  border-color: rgba(255, 255, 255, 0.86);
-  box-shadow: 0 12px 36px rgba(15, 23, 42, 0.09), 0 2px 6px rgba(15, 23, 42, 0.035), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(219, 234, 254, 0.62) 58%, rgba(224, 242, 254, 0.66));
+  backdrop-filter: blur(20px) saturate(185%);
+  -webkit-backdrop-filter: blur(20px) saturate(185%);
+  border-color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 16px 42px rgba(30, 58, 95, 0.14), 0 3px 9px rgba(30, 58, 95, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.98), inset 0 -1px 0 rgba(191, 219, 254, 0.38);
 }
 
 .glass-panel-hover {
