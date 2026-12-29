@@ -123,7 +123,7 @@ export default function VerifyEmailPage() {
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 py-2.5 text-sm font-semibold text-white hover:bg-blue-500 disabled:opacity-60"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-blue-400 py-2.5 text-sm font-semibold text-white hover:bg-blue-300 disabled:opacity-60"
               >
                 {busy && <Loader2 className="h-4 w-4 animate-spin" />}
                 Verify Email

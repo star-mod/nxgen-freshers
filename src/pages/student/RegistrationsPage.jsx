@@ -62,7 +62,7 @@ export default function RegistrationsPage() {
           action={
             <Link
               to="/events"
-              className="rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-500"
+              className="rounded-xl bg-blue-400 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-300"
             >
               Explore Events
             </Link>
@@ -105,7 +105,7 @@ export default function RegistrationsPage() {
                 {reg.ticket_available && reg.status === 'confirmed' && (
                   <Link
                     to={`/tickets/${reg.registration_id}`}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-blue-500/10 border border-blue-300/50 px-4 py-2 text-xs font-semibold text-slate-800 hover:bg-blue-500/25"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-sky-200/55 border border-white/90 backdrop-blur-xl shadow-[0_8px_24px_rgba(59,130,246,0.12),inset_0_1px_0_rgba(255,255,255,0.95)] px-4 py-2 text-xs font-semibold text-slate-800 hover:bg-blue-300/25"
                   >
                     <QrCode className="h-4 w-4" />
                     View QR Ticket

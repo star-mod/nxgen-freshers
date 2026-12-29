@@ -123,3 +123,17 @@
     radial-gradient(ellipse at 50% 0%, rgba(224, 242, 254, 0.48), transparent 68%),
     radial-gradient(ellipse at 100% 16%, rgba(191, 219, 254, 0.24), transparent 46%);
 }
+
+@layer utilities {
+  .bg-blue-400 {
+    background-image: linear-gradient(145deg, rgba(125, 211, 252, 0.94), rgba(96, 165, 250, 0.92) 54%, rgba(129, 140, 248, 0.92));
+    border: 1px solid rgba(255, 255, 255, 0.76);
+    box-shadow: 0 8px 22px rgba(59, 130, 246, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+  }
+
+  .hover\:bg-blue-300:hover {
+    background-image: linear-gradient(145deg, rgba(186, 230, 253, 0.98), rgba(147, 197, 253, 0.96) 54%, rgba(165, 180, 252, 0.96));
+  }
+}

@@ -29,7 +29,7 @@ export default function PublicLayout() {
             {isAuthenticated ? (
               <Link
                 to={homePath}
-                className="rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-blue-500/25 hover:opacity-95"
+                className="rounded-xl bg-gradient-to-br from-sky-400 via-blue-400 to-indigo-400 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-sky-400/25 hover:opacity-95"
               >
                 Open Portal
               </Link>
@@ -49,7 +49,7 @@ export default function PublicLayout() {
                 </Link>
                 <Link
                   to="/signup"
-                  className="rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-blue-500/25 hover:opacity-95"
+                  className="rounded-xl bg-gradient-to-br from-sky-400 via-blue-400 to-indigo-400 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-sky-400/25 hover:opacity-95"
                 >
                   Get Started
                 </Link>
@@ -80,7 +80,7 @@ export default function PublicLayout() {
                 <Link
                   to={homePath}
                   onClick={() => setOpen(false)}
-                  className="w-full text-center rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white"
+                  className="w-full text-center rounded-xl bg-blue-400 px-4 py-2 text-sm font-semibold text-white"
                 >
                   Open Portal
                 </Link>
@@ -103,7 +103,7 @@ export default function PublicLayout() {
                   <Link
                     to="/signup"
                     onClick={() => setOpen(false)}
-                    className="flex-1 text-center rounded-xl bg-blue-600 px-3 py-2 text-xs font-semibold text-white"
+                    className="flex-1 text-center rounded-xl bg-blue-400 px-3 py-2 text-xs font-semibold text-white"
                   >
                     Sign up
                   </Link>

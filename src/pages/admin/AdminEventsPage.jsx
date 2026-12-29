@@ -200,7 +200,7 @@ export default function AdminEventsPage() {
           <button
             type="button"
             onClick={() => setEditing(createEmptyForm())}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-blue-500/20"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-br from-sky-400 via-blue-400 to-indigo-400 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-sky-400/20"
           >
             <Plus className="h-4 w-4" />
             New Event
@@ -405,7 +405,7 @@ export default function AdminEventsPage() {
             <button
               type="submit"
               disabled={saving}
-              className="rounded-xl bg-blue-600 px-5 py-2 text-xs font-semibold text-white hover:bg-blue-500"
+              className="rounded-xl bg-blue-400 px-5 py-2 text-xs font-semibold text-white hover:bg-blue-300"
             >
               {saving ? 'Saving...' : 'Save Event'}
             </button>
