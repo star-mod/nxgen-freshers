@@ -1,12 +1,15 @@
-import { Sparkles } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 export default function BrandLogo({ to = '/' }) {
   return (
-    <Link to={to} className="inline-flex items-center gap-2.5 group">
-      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-orange-600 via-rose-500 to-amber-500 shadow-lg shadow-orange-500/25 transition-transform group-hover:scale-105">
-        <Sparkles className="h-5 w-5 text-white" />
-      </span>
+    <Link to={to} className="inline-flex items-center gap-3 group">
+      <img
+        src="/nxgen-logo.webp"
+        alt=""
+        aria-hidden="true"
+        draggable="false"
+        className="h-12 w-12 rounded-xl border border-white/90 bg-white object-contain p-0.5 shadow-[0_6px_20px_rgba(15,23,42,0.09)] transition-transform group-hover:scale-105"
+      />
       <div className="leading-tight">
         <div className="font-display text-sm font-bold tracking-wider text-slate-900">
           NXGENVARSITY
