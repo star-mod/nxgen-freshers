@@ -86,7 +86,7 @@ export default function CertificatesPage() {
                   </p>
                   <div className="mt-4 rounded-xl bg-white/70 border border-white px-3 py-2 text-xs">
                     <span className="text-slate-500">Verification ID: </span>
-                    <span className="font-mono font-semibold text-orange-700">
+                    <span className="font-mono font-semibold text-slate-800">
                       {cert.verification_id}
                     </span>
                   </div>

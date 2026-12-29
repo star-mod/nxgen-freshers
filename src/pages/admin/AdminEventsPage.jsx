@@ -452,7 +452,7 @@ export default function AdminEventsPage() {
                 <button
                   type="button"
                   onClick={() => togglePublish(evt)}
-                  className="rounded-lg border border-white/80 bg-white/70 px-3 py-1.5 text-xs font-semibold text-orange-700 hover:bg-white"
+                  className="rounded-lg border border-white/80 bg-white/70 px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-white"
                 >
                   {evt.status === 'published' ? 'Unpublish' : 'Publish'}
                 </button>

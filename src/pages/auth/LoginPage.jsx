@@ -101,7 +101,7 @@ export default function LoginPage() {
                   Password
                 </label>
                 {!isAdminLogin && (
-                  <Link to="/forgot-password" className="text-xs font-medium text-orange-700 hover:text-orange-600">
+                  <Link to="/forgot-password" className="text-xs font-medium text-slate-800 hover:text-slate-700">
                     Forgot password?
                   </Link>
                 )}
@@ -138,14 +138,14 @@ export default function LoginPage() {
                 <button
                   type="button"
                   onClick={() => fillDemoAccount('aarav.sharma@rvce.edu.in')}
-                  className="rounded-lg border border-white/80 bg-white/70 px-2 py-1.5 text-xs font-semibold text-orange-700 hover:bg-white"
+                  className="rounded-lg border border-white/80 bg-white/70 px-2 py-1.5 text-xs font-semibold text-slate-800 hover:bg-white"
                 >
                   Student
                 </button>
                 <button
                   type="button"
                   onClick={() => fillDemoAccount('admin@nxgenvarsity.in')}
-                  className="rounded-lg border border-white/80 bg-white/70 px-2 py-1.5 text-xs font-semibold text-orange-700 hover:bg-white"
+                  className="rounded-lg border border-white/80 bg-white/70 px-2 py-1.5 text-xs font-semibold text-slate-800 hover:bg-white"
                 >
                   Admin
                 </button>
@@ -160,7 +160,7 @@ export default function LoginPage() {
           ) : (
             <p className="mt-6 text-center text-xs text-slate-600">
               New to Prerana?{' '}
-              <Link to="/signup" className="font-semibold text-orange-700 hover:text-orange-600">
+              <Link to="/signup" className="font-semibold text-slate-800 hover:text-slate-700">
                 Create an account
               </Link>
             </p>

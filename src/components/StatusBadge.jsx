@@ -1,8 +1,8 @@
 const STYLES = {
   published: 'bg-emerald-500/15 text-emerald-700 border-emerald-500/30',
   confirmed: 'bg-emerald-500/15 text-emerald-700 border-emerald-500/30',
-  attended: 'bg-orange-500/15 text-orange-700 border-orange-500/30',
-  issued: 'bg-orange-500/15 text-orange-700 border-orange-500/30',
+  attended: 'bg-orange-500/15 text-slate-800 border-orange-500/30',
+  issued: 'bg-orange-500/15 text-slate-800 border-orange-500/30',
   waitlisted: 'bg-amber-500/15 text-amber-700 border-amber-500/30',
   pending: 'bg-slate-500/15 text-slate-700 border-slate-400/40',
   completed: 'bg-rose-500/15 text-rose-700 border-rose-500/30',

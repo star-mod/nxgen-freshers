@@ -3,7 +3,7 @@ import { AlertTriangle, Inbox, Loader2, RefreshCw } from 'lucide-react'
 export function LoadingState({ message = 'Loading data...' }) {
   return (
     <div className="glass-panel rounded-3xl p-10 text-center">
-      <Loader2 className="mx-auto h-8 w-8 animate-spin text-orange-600" />
+      <Loader2 className="mx-auto h-8 w-8 animate-spin text-slate-700" />
       <p className="mt-3 text-sm text-slate-600">{message}</p>
     </div>
   )

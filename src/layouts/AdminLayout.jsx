@@ -61,7 +61,7 @@ export default function AdminLayout() {
 
           <div className="mb-5 rounded-2xl border border-white/80 bg-white/70 p-3 shadow-sm">
             <div className="text-xs font-semibold text-slate-900">{user?.full_name}</div>
-            <div className="mt-0.5 text-[11px] font-semibold uppercase tracking-wider text-orange-600">
+            <div className="mt-0.5 text-[11px] font-semibold uppercase tracking-wider text-slate-700">
               {user?.role} Portal
             </div>
           </div>
@@ -76,7 +76,7 @@ export default function AdminLayout() {
                 className={({ isActive }) =>
                   `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                     isActive
-                      ? 'bg-white/90 text-orange-700 border border-white shadow-sm'
+                      ? 'bg-white/90 text-slate-800 border border-white shadow-sm'
                       : 'text-slate-700 hover:bg-white/60 hover:text-slate-900'
                   }`
                 }

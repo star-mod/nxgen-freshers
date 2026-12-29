@@ -29,8 +29,8 @@ export default function AdminOverviewPage() {
   if (error) return <ErrorState message={error} onRetry={load} />
 
   const cards = [
-    { label: 'Registered Students', value: analytics.total_students, icon: Users, color: 'text-orange-700 bg-orange-500/15' },
-    { label: 'Total Events', value: analytics.total_events, icon: Calendar, color: 'text-orange-700 bg-orange-500/15' },
+    { label: 'Registered Students', value: analytics.total_students, icon: Users, color: 'text-slate-800 bg-orange-500/15' },
+    { label: 'Total Events', value: analytics.total_events, icon: Calendar, color: 'text-slate-800 bg-orange-500/15' },
     { label: 'Confirmed RSVPs', value: analytics.total_registrations, icon: Ticket, color: 'text-rose-700 bg-rose-500/15' },
     { label: 'Attendance Rate', value: `${analytics.attendance_rate}%`, icon: CheckSquare, color: 'text-emerald-700 bg-emerald-500/15' },
     { label: 'Avg Feedback Rating', value: `${analytics.average_rating} / 5`, icon: Star, color: 'text-amber-700 bg-amber-500/15' },
@@ -40,7 +40,7 @@ export default function AdminOverviewPage() {
   return (
     <div className="space-y-6">
       <div>
-        <span className="text-xs font-semibold uppercase tracking-widest text-orange-700">
+        <span className="text-xs font-semibold uppercase tracking-widest text-slate-800">
           Admin Console
         </span>
         <h1 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-slate-900">

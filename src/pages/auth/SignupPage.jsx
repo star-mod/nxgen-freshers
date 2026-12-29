@@ -167,7 +167,7 @@ export default function SignupPage() {
 
           <p className="mt-5 text-center text-xs text-slate-600">
             Already registered?{' '}
-            <Link to="/login" className="font-semibold text-orange-700 hover:text-orange-600">
+            <Link to="/login" className="font-semibold text-slate-800 hover:text-slate-700">
               Log in
             </Link>
           </p>

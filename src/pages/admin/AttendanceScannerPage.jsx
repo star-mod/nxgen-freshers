@@ -111,7 +111,7 @@ export default function AttendanceScannerPage() {
     <div className="space-y-6 max-w-4xl">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <span className="text-xs font-semibold uppercase tracking-widest text-orange-700">
+          <span className="text-xs font-semibold uppercase tracking-widest text-slate-800">
             Venue Operations
           </span>
           <h1 className="mt-1 font-display text-2xl font-bold text-slate-900">
@@ -232,7 +232,7 @@ export default function AttendanceScannerPage() {
                 </div>
               </div>
               <details className="mt-3 border-t border-white/80 pt-2">
-                <summary className="cursor-pointer font-semibold text-orange-700">
+                <summary className="cursor-pointer font-semibold text-slate-800">
                   View student details and RSVP answers
                 </summary>
                 <div className="mt-2 grid gap-2 text-slate-700 sm:grid-cols-2">

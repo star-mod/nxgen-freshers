@@ -95,7 +95,7 @@ export default function FeedbackPage() {
       ) : (
         <form onSubmit={handleSubmit} className="glass-panel rounded-3xl p-6 space-y-5">
           <h2 className="font-display text-lg font-bold text-slate-900 flex items-center gap-2">
-            <MessageSquare className="h-5 w-5 text-orange-600" />
+            <MessageSquare className="h-5 w-5 text-slate-700" />
             Submit Feedback
           </h2>
 

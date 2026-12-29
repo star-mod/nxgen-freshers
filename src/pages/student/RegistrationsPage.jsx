@@ -79,7 +79,7 @@ export default function RegistrationsPage() {
                 <div className="flex flex-wrap items-center gap-2">
                   <Link
                     to={`/events/${reg.event_id}`}
-                    className="font-display text-lg font-bold text-slate-900 hover:text-orange-700"
+                    className="font-display text-lg font-bold text-slate-900 hover:text-slate-800"
                   >
                     {reg.event?.title || reg.event_id}
                   </Link>
@@ -90,7 +90,7 @@ export default function RegistrationsPage() {
                 </div>
                 <div className="flex flex-wrap gap-4 text-xs text-slate-600">
                   <span className="inline-flex items-center gap-1.5">
-                    <Calendar className="h-3.5 w-3.5 text-orange-600" />
+                    <Calendar className="h-3.5 w-3.5 text-slate-700" />
                     {formatDateTime(reg.event?.starts_at)}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
@@ -105,7 +105,7 @@ export default function RegistrationsPage() {
                 {reg.ticket_available && reg.status === 'confirmed' && (
                   <Link
                     to={`/tickets/${reg.registration_id}`}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-orange-500/15 border border-orange-400/40 px-4 py-2 text-xs font-semibold text-orange-700 hover:bg-orange-500/25"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-orange-500/15 border border-orange-400/40 px-4 py-2 text-xs font-semibold text-slate-800 hover:bg-orange-500/25"
                   >
                     <QrCode className="h-4 w-4" />
                     View QR Ticket

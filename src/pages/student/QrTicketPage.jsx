@@ -40,7 +40,7 @@ export default function QrTicketPage() {
     <div className="max-w-lg mx-auto space-y-5">
       <Link
         to="/registrations"
-        className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-orange-700"
+        className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-800"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to My Registrations
@@ -49,7 +49,7 @@ export default function QrTicketPage() {
       <div className="glass-panel overflow-hidden rounded-3xl">
         <div className="bg-gradient-to-r from-orange-500/20 via-rose-500/15 to-amber-500/20 px-6 py-5 border-b border-white/70 flex items-center justify-between">
           <div>
-            <span className="text-[11px] font-semibold uppercase tracking-widest text-orange-700">
+            <span className="text-[11px] font-semibold uppercase tracking-widest text-slate-800">
               NXGENVARSITY · PRERANA PASS
             </span>
             <h1 className="mt-1 font-display text-lg font-bold text-slate-900">
@@ -83,7 +83,7 @@ export default function QrTicketPage() {
                   includeMargin={false}
                 />
               </div>
-              <p className="mt-4 font-mono text-xs font-semibold text-orange-800 bg-orange-500/15 border border-orange-400/30 px-3 py-1 rounded-full">
+              <p className="mt-4 font-mono text-xs font-semibold text-slate-900 bg-orange-500/15 border border-orange-400/30 px-3 py-1 rounded-full">
                 {ticket.qr_token}
               </p>
               <p className="mt-2 text-[11px] text-slate-600 flex items-center gap-1">
@@ -111,7 +111,7 @@ export default function QrTicketPage() {
             </div>
             <div className="flex justify-between items-center">
               <span className="text-slate-500 inline-flex items-center gap-1">
-                <Calendar className="h-3.5 w-3.5 text-orange-600" /> Date
+                <Calendar className="h-3.5 w-3.5 text-slate-700" /> Date
               </span>
               <span className="text-slate-800">{formatDateTime(ticket.event?.starts_at)}</span>
             </div>

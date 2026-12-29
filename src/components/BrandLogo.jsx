@@ -14,7 +14,7 @@ export default function BrandLogo({ to = '/' }) {
         <div className="font-display text-sm font-bold tracking-wider text-slate-900">
           NXGENVARSITY
         </div>
-        <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-orange-600">
+        <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-700">
           PRERANA PORTAL
         </div>
       </div>

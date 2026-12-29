@@ -81,7 +81,7 @@ export default function ResetPasswordPage() {
             </form>
           )}
           <p className="mt-4 text-center text-xs text-slate-600">
-            <Link to="/login" className="text-orange-700 font-medium hover:underline">
+            <Link to="/login" className="text-slate-800 font-medium hover:underline">
               Return to Sign in
             </Link>
           </p>

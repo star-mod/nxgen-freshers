@@ -38,7 +38,7 @@ export default function VerifyCertificatePage() {
   return (
     <div className="mx-auto max-w-xl px-4 py-14 sm:px-6">
       <div className="text-center mb-8">
-        <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-500/15 text-orange-700 border border-white">
+        <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-500/15 text-slate-800 border border-white">
           <Award className="h-6 w-6" />
         </div>
         <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900">
@@ -99,7 +99,7 @@ export default function VerifyCertificatePage() {
             </div>
             <div className="flex justify-between">
               <span className="text-slate-500">Verification ID</span>
-              <span className="font-mono font-semibold text-orange-700">{result.verification_id}</span>
+              <span className="font-mono font-semibold text-slate-800">{result.verification_id}</span>
             </div>
           </div>
         </div>

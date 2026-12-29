@@ -87,7 +87,7 @@ export default function AdminNotificationsPage() {
 
       <div className="glass-panel rounded-3xl p-6 space-y-3">
         <h2 className="font-display text-base font-bold text-slate-900 flex items-center gap-2">
-          <Bell className="h-4 w-4 text-orange-600" />
+          <Bell className="h-4 w-4 text-slate-700" />
           Delivery Log
         </h2>
         {items.map((n) => (

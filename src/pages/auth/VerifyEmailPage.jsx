@@ -71,7 +71,7 @@ export default function VerifyEmailPage() {
           <BrandLogo to="/" />
         </div>
         <div className="glass-panel rounded-3xl p-7 text-center">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-orange-500/15 text-orange-700">
+          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-orange-500/15 text-slate-800">
             <MailCheck className="h-6 w-6" />
           </div>
           <h1 className="font-display text-xl font-bold text-slate-900">Verify your email</h1>
@@ -132,7 +132,7 @@ export default function VerifyEmailPage() {
                 type="button"
                 onClick={handleResend}
                 disabled={busy}
-                className="w-full rounded-xl border border-orange-200 bg-white/60 py-2.5 text-sm font-semibold text-orange-700 hover:bg-white disabled:opacity-60"
+                className="w-full rounded-xl border border-orange-200 bg-white/60 py-2.5 text-sm font-semibold text-slate-800 hover:bg-white disabled:opacity-60"
               >
                 Resend code
               </button>
@@ -140,7 +140,7 @@ export default function VerifyEmailPage() {
           )}
 
           <div className="mt-5 text-xs text-slate-600">
-            <Link to="/dashboard" className="text-orange-700 font-medium hover:underline">
+            <Link to="/dashboard" className="text-slate-800 font-medium hover:underline">
               Skip for now and go to Dashboard
             </Link>
           </div>

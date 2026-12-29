@@ -60,8 +60,8 @@ export default function LandingPage() {
       <section className="relative overflow-hidden hero-glow border-b border-white/60">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28">
           <div className="glass-panel rounded-[2rem] p-8 sm:p-12 max-w-4xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-orange-300/70 bg-white/75 px-3.5 py-1 text-xs font-semibold text-orange-700 shadow-sm">
-              <Sparkles className="h-3.5 w-3.5 text-orange-600" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-orange-300/70 bg-white/75 px-3.5 py-1 text-xs font-semibold text-slate-800 shadow-sm">
+              <Sparkles className="h-3.5 w-3.5 text-slate-700" />
               NXGENVARSITY · PRERANA 2026–27
             </div>
             <h1 className="mt-6 font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-6xl leading-[1.08]">
@@ -96,7 +96,7 @@ export default function LandingPage() {
                 <span>Multi-college access</span>
               </div>
               <div className="flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-orange-600 shrink-0" />
+                <ShieldCheck className="h-4 w-4 text-slate-700 shrink-0" />
                 <span>Privacy-first QR tickets</span>
               </div>
               <div className="flex items-center gap-2">
@@ -112,7 +112,7 @@ export default function LandingPage() {
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-widest text-orange-600">
+            <span className="text-xs font-semibold uppercase tracking-widest text-slate-700">
               Upcoming Lineup
             </span>
             <h2 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-slate-900">
@@ -121,7 +121,7 @@ export default function LandingPage() {
           </div>
           <Link
             to="/events"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-orange-700 hover:text-orange-600"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-800 hover:text-slate-700"
           >
             View all events
             <ArrowRight className="h-4 w-4" />
@@ -156,7 +156,7 @@ export default function LandingPage() {
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {PILLARS.map(({ icon: Icon, title, desc }) => (
               <div key={title} className="glass-panel rounded-3xl p-6">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-500/15 text-orange-700 border border-orange-300/60">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-500/15 text-slate-800 border border-orange-300/60">
                   <Icon className="h-5 w-5" />
                 </div>
                 <h3 className="mt-4 font-display text-lg font-bold text-slate-900">{title}</h3>

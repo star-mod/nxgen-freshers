@@ -47,7 +47,7 @@ export default function StudentLayout() {
                 className={({ isActive }) =>
                   `inline-flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold transition-colors ${
                     isActive
-                      ? 'bg-white/90 text-orange-700 border border-white shadow-sm'
+                      ? 'bg-white/90 text-slate-800 border border-white shadow-sm'
                       : 'text-slate-700 hover:bg-white/60 hover:text-slate-900'
                   }`
                 }
@@ -92,7 +92,7 @@ export default function StudentLayout() {
                 onClick={() => setOpen(false)}
                 className={({ isActive }) =>
                   `flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium ${
-                    isActive ? 'bg-white text-orange-700 shadow-sm' : 'text-slate-700'
+                    isActive ? 'bg-white text-slate-800 shadow-sm' : 'text-slate-700'
                   }`
                 }
               >

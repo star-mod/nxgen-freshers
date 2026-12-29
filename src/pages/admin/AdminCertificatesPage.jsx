@@ -304,7 +304,7 @@ export default function AdminCertificatesPage() {
             {!templateFile && (
               <form onSubmit={handleUpload} className="flex flex-wrap items-center gap-3 rounded-2xl border border-dashed border-slate-300 bg-white/60 p-4">
                 <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 text-sm text-slate-700">
-                  <FileUp className="h-4 w-4 text-orange-600" />
+                  <FileUp className="h-4 w-4 text-slate-700" />
                   <span className="truncate">{uploadFile?.name || 'Choose a single-page PDF template (max 10 MB)'}</span>
                   <input type="file" accept="application/pdf,.pdf" className="sr-only" onChange={(event) => setUploadFile(event.target.files?.[0] || null)} />
                 </label>
@@ -341,12 +341,12 @@ export default function AdminCertificatesPage() {
 
                 <div className="grid gap-5 xl:grid-cols-2">
                   <div className="space-y-2">
-                    <h2 className="flex items-center gap-2 text-sm font-bold text-slate-800"><MousePointer2 className="h-4 w-4 text-orange-600" /> Click to place the name</h2>
+                    <h2 className="flex items-center gap-2 text-sm font-bold text-slate-800"><MousePointer2 className="h-4 w-4 text-slate-700" /> Click to place the name</h2>
                     <PdfPreview file={templateFile} onClick={busy === 'preview' ? undefined : handlePlaceName} sampleName={sampleName} position={position} showOverlay={USE_MOCKS} fontSize={nameFontSize} />
                     <p className="text-xs text-slate-500">Click the exact spot where the attendee name should appear. The preview uses the first page.</p>
                   </div>
                   <div className="space-y-2">
-                    <h2 className="flex items-center gap-2 text-sm font-bold text-slate-800"><Award className="h-4 w-4 text-orange-600" /> Sample certificate</h2>
+                    <h2 className="flex items-center gap-2 text-sm font-bold text-slate-800"><Award className="h-4 w-4 text-slate-700" /> Sample certificate</h2>
                     {previewFile ? (
                       <PdfPreview file={previewFile} sampleName={sampleName} position={position} showOverlay={USE_MOCKS} fontSize={nameFontSize} />
                     ) : (
@@ -385,7 +385,7 @@ export default function AdminCertificatesPage() {
               <div className="text-slate-600">{certificate.event_title} · Issued {formatDateOnly(certificate.issued_at)}</div>
             </div>
             <div className="flex items-center gap-3">
-              <span className="font-mono font-semibold text-orange-700">{certificate.verification_id}</span>
+              <span className="font-mono font-semibold text-slate-800">{certificate.verification_id}</span>
               <StatusBadge status={certificate.status} />
               <CheckCircle2 className="h-4 w-4 text-emerald-600" />
             </div>

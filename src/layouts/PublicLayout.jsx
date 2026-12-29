@@ -17,13 +17,13 @@ export default function PublicLayout() {
           <BrandLogo to="/" />
 
           <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-700">
-            <Link to="/events" className="hover:text-orange-600 transition-colors">
+            <Link to="/events" className="hover:text-slate-700 transition-colors">
               Explore Events
             </Link>
-            <a href="/#programme" className="hover:text-orange-600 transition-colors">
+            <a href="/#programme" className="hover:text-slate-700 transition-colors">
               Prerana Programme
             </a>
-            <Link to="/verify" className="hover:text-orange-600 transition-colors">
+            <Link to="/verify" className="hover:text-slate-700 transition-colors">
               Verify Certificate
             </Link>
           </nav>
@@ -40,7 +40,7 @@ export default function PublicLayout() {
               <>
                 <Link
                   to="/login?role=admin"
-                  className="rounded-xl px-4 py-2 text-sm font-semibold text-orange-700 hover:bg-white/70"
+                  className="rounded-xl px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-white/70"
                 >
                   Admin Login
                 </Link>
@@ -92,7 +92,7 @@ export default function PublicLayout() {
                   <Link
                     to="/login?role=admin"
                     onClick={() => setOpen(false)}
-                    className="flex-1 text-center rounded-xl border border-orange-300 bg-white/70 px-3 py-2 text-xs font-semibold text-orange-700"
+                    className="flex-1 text-center rounded-xl border border-orange-300 bg-white/70 px-3 py-2 text-xs font-semibold text-slate-800"
                   >
                     Admin Login
                   </Link>
@@ -128,9 +128,9 @@ export default function PublicLayout() {
             — Freshers &amp; Campus Events Portal
           </div>
           <div className="flex flex-wrap items-center gap-5">
-            <Link to="/events" className="hover:text-orange-600">Events</Link>
-            <Link to="/verify" className="hover:text-orange-600">Certificate Verification</Link>
-            <a href="mailto:prerana@nxgenvarsity.in" className="hover:text-orange-600">
+            <Link to="/events" className="hover:text-slate-700">Events</Link>
+            <Link to="/verify" className="hover:text-slate-700">Certificate Verification</Link>
+            <a href="mailto:prerana@nxgenvarsity.in" className="hover:text-slate-700">
               prerana@nxgenvarsity.in
             </a>
           </div>
