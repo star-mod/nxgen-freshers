@@ -20,9 +20,6 @@ export default function PublicLayout() {
             <Link to="/events" className="hover:text-slate-700 transition-colors">
               Explore Events
             </Link>
-            <a href="/#programme" className="hover:text-slate-700 transition-colors">
-              Prerana Programme
-            </a>
             <Link to="/verify" className="hover:text-slate-700 transition-colors">
               Verify Certificate
             </Link>
