@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { CheckCircle2, Loader2, Save } from 'lucide-react'
+import { Link, useNavigate } from 'react-router-dom'
+import { CheckCircle2, Loader2, MailCheck, Save, ShieldCheck } from 'lucide-react'
 import { useAuth } from '../../hooks/useAuth'
 
 export default function ProfileSetupPage() {
@@ -41,14 +41,37 @@ export default function ProfileSetupPage() {
 
   const inputCls =
     'w-full rounded-xl border border-white/80 bg-white/75 px-3.5 py-2.5 text-sm text-slate-900 focus:border-orange-500 focus:outline-none'
+  const isEmailVerified = Boolean(user?.email_verified_at || user?.email_verified)
 
   return (
     <div className="max-w-2xl mx-auto">
-      <div className="mb-6">
+      <div className="glass-panel mb-6 rounded-3xl p-5 sm:p-6">
         <h1 className="font-display text-2xl font-bold text-slate-900">Student Profile</h1>
         <p className="mt-1 text-sm text-slate-600">
           Keep your college, USN, and academic details up to date for event eligibility and certificates.
         </p>
+        <div
+          role="status"
+          className={`mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border p-4 ${
+            isEmailVerified
+              ? 'border-emerald-200 bg-emerald-50/80 text-emerald-800'
+              : 'border-amber-200 bg-amber-50/80 text-amber-900'
+          }`}
+        >
+          <div className="flex items-center gap-2.5 text-sm font-semibold">
+            {isEmailVerified ? <ShieldCheck className="h-5 w-5 shrink-0" /> : <MailCheck className="h-5 w-5 shrink-0" />}
+            <span>Email {isEmailVerified ? 'verified' : 'not verified'}</span>
+          </div>
+          {!isEmailVerified && (
+            <Link
+              to="/verify-email"
+              state={{ email: user?.email || '', returnTo: '/profile-setup' }}
+              className="inline-flex items-center justify-center rounded-xl border border-amber-300 bg-white/80 px-4 py-2 text-xs font-bold text-amber-900 hover:bg-white"
+            >
+              Verify email
+            </Link>
+          )}
+        </div>
       </div>
 
       <div className="glass-panel rounded-3xl p-6 sm:p-8">

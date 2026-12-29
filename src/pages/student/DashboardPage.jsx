@@ -175,16 +175,16 @@ export default function DashboardPage() {
           )}
         </section>
 
-        <section className="glass-panel rounded-3xl p-6">
-          <div className="flex items-center gap-2 mb-4">
+        <section className="glass-panel min-w-0 rounded-3xl p-6">
+          <div className="mb-4 flex min-w-0 items-center gap-2">
             <Bell className="h-4 w-4 text-slate-700" />
-            <h2 className="font-display text-lg font-bold text-slate-900">Recent Notifications</h2>
+            <h2 className="min-w-0 font-display text-lg font-bold text-slate-900">Recent Notifications</h2>
           </div>
           <div className="space-y-3">
             {data.notifications.map((n) => (
-              <div key={n.id} className="rounded-2xl border border-white/80 bg-white/60 p-3.5">
-                <div className="text-xs font-semibold text-slate-900">{n.title}</div>
-                <p className="mt-1 text-xs text-slate-600 leading-relaxed">{n.message}</p>
+              <div key={n.id} className="min-w-0 rounded-2xl border border-white/80 bg-white/60 p-3.5">
+                <div className="break-words text-xs font-semibold text-slate-900 [overflow-wrap:anywhere]">{n.title}</div>
+                <p className="mt-1 break-words text-xs text-slate-600 leading-relaxed [overflow-wrap:anywhere]">{n.message}</p>
               </div>
             ))}
           </div>
