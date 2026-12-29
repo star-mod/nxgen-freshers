@@ -26,7 +26,7 @@ function StudentNavLink({ to, label, icon: Icon, end, compact = false }) {
       to={to}
       end={end}
       className={({ isActive }) =>
-        `${compact ? 'inline-flex whitespace-nowrap' : 'flex w-full'} items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors ${
+        `${compact ? 'inline-flex whitespace-nowrap' : 'relative z-10 flex w-full'} items-center gap-3 rounded-xl cursor-pointer px-3.5 py-2.5 text-sm font-semibold transition-colors ${
           isActive
             ? 'border border-white bg-white/95 text-slate-800 shadow-sm'
             : 'text-slate-700 hover:bg-white/70 hover:text-slate-900'
