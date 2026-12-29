@@ -4,18 +4,14 @@ import {
   Bell,
   CalendarCog,
   LogOut,
-  Menu,
   MessageSquareText,
   QrCode,
-  X,
 } from 'lucide-react'
-import { useState } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import BrandLogo from '../components/BrandLogo'
 import { useAuth } from '../hooks/useAuth'
 
 export default function AdminLayout() {
-  const [open, setOpen] = useState(false)
   const { user, logout } = useAuth()
   const navigate = useNavigate()
 
@@ -39,21 +35,34 @@ export default function AdminLayout() {
     <div className="min-h-screen text-slate-900 flex flex-col lg:flex-row">
       <header className="glass-bar lg:hidden sticky top-0 z-40 flex items-center justify-between border-b px-4 py-3">
         <BrandLogo to={isAdmin ? '/admin' : '/admin/attendance'} />
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          className="rounded-xl p-2 text-slate-700 hover:bg-white/70"
-          aria-label="Toggle admin sidebar"
-        >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
       </header>
 
-      <aside
-        className={`${
-          open ? 'block' : 'hidden'
-        } glass-bar lg:block w-full lg:w-68 shrink-0 border-b lg:border-b-0 lg:border-r border-white/70 p-5 flex flex-col justify-between`}
+      <nav
+        aria-label="Admin pages"
+        className="lg:hidden sticky top-20 z-30 mx-3 mt-2 overflow-x-auto rounded-2xl border border-white/80 bg-white/70 p-2 shadow-[0_8px_28px_rgba(15,23,42,0.06)] backdrop-blur-xl"
       >
+        <div className="flex w-max items-center gap-1">
+          {navItems.map(({ to, label, icon: Icon, end }) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={end}
+              className={({ isActive }) =>
+                `inline-flex items-center gap-2 whitespace-nowrap rounded-xl px-3 py-2.5 text-xs font-semibold transition-colors ${
+                  isActive
+                    ? 'border border-white bg-white/95 text-slate-800 shadow-sm'
+                    : 'text-slate-700 hover:bg-white/70 hover:text-slate-900'
+                }`
+              }
+            >
+              <Icon className="h-4 w-4 shrink-0" />
+              {label}
+            </NavLink>
+          ))}
+        </div>
+      </nav>
+
+      <aside className="glass-bar hidden lg:flex w-full lg:w-68 shrink-0 border-b lg:border-b-0 lg:border-r border-white/70 p-5 flex-col justify-between">
         <div>
           <div className="hidden lg:block mb-8">
             <BrandLogo to={isAdmin ? '/admin' : '/admin/attendance'} />
@@ -72,7 +81,6 @@ export default function AdminLayout() {
                 key={to}
                 to={to}
                 end={end}
-                onClick={() => setOpen(false)}
                 className={({ isActive }) =>
                   `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                     isActive
