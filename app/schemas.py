@@ -38,7 +38,12 @@ class LoginRequest(BaseModel):
 
 
 class VerifyEmailRequest(BaseModel):
-    token: str
+    email: EmailStr
+    code: str = Field(pattern=r"^\d{4}$")
+
+
+class ResendVerificationRequest(BaseModel):
+    email: EmailStr
 
 
 class ForgotPasswordRequest(BaseModel):
@@ -55,7 +60,7 @@ class TokenResponse(BaseModel):
     token_type: str = "bearer"
     role: str
     user: dict
-    development_verification_token: str | None = None
+    development_verification_code: str | None = None
 
 
 class ProfileUpdate(BaseModel):

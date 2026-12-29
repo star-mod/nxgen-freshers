@@ -19,7 +19,8 @@ This contract is implemented by the FastAPI backend and consumed by the React se
 |---|---|---|---|
 | POST | /auth/register | Create student account | Public |
 | POST | /auth/login | Authenticate | Public |
-| POST | /auth/verify-email | Verify email token | Public |
+| POST | /auth/verify-email | Verify a four-digit email code | Public |
+| POST | /auth/resend-verification | Resend an email verification code | Public |
 | POST | /auth/forgot-password | Request reset | Public |
 | POST | /auth/reset-password | Reset password | Public |
 | GET/PATCH | /students/me | Read/update profile | Student |
@@ -52,7 +53,7 @@ This contract is implemented by the FastAPI backend and consumed by the React se
 {"registration_id":"reg_123","event_id":"evt_456","status":"confirmed","registered_at":"2026-12-05T12:00:00+05:30","ticket_available":true,"waitlist_position":null,"qr_token":"opaque-one-time-token"}
 ```
 
-Login and registration return `{ "access_token", "token_type", "role", "user" }`. RSVP accepts `{ "intake_responses": { ... } }`. Check-in accepts `{ "qr_token": "..." }`; an event ID is optional because the token resolves to its event. Feedback accepts `rating`, `relevance` and `comments`.
+Registration returns `{ "access_token", "token_type", "role", "user" }` and, only in development without configured SMTP, `development_verification_code`. Email verification accepts `{ "email": "student@example.com", "code": "0427" }`; codes expire after 10 minutes and allow at most five attempts. Resend accepts `{ "email": "student@example.com" }`, with a 60-second cooldown and five-send hourly limit. Login returns `{ "access_token", "token_type", "role", "user" }`. RSVP accepts `{ "intake_responses": { ... } }`. Check-in accepts `{ "qr_token": "..." }`; an event ID is optional because the token resolves to its event. Feedback accepts `rating`, `relevance` and `comments`.
 
 The RSVP token is returned at registration. Fetching the ticket JSON or QR image rotates the token, making previous QR codes invalid. The client should display the newest ticket without caching it.
 

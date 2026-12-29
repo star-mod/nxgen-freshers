@@ -32,7 +32,7 @@ export default function SignupPage() {
     try {
       const result = await register(form)
       navigate('/verify-email', {
-        state: { email: form.email, token: result?.development_verification_token },
+        state: { email: form.email, code: result?.development_verification_code },
       })
     } catch (err) {
       setError(err.detail || 'Could not create account.')

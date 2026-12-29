@@ -18,7 +18,8 @@ This is a coordination draft. Confirm paths, field names, status codes and respo
 |---|---|---|---|
 | POST | /auth/register | Create student account | Public |
 | POST | /auth/login | Authenticate | Public |
-| POST | /auth/verify-email | Verify email token | Public |
+| POST | /auth/verify-email | Verify a four-digit email code | Public |
+| POST | /auth/resend-verification | Resend an email verification code | Public |
 | POST | /auth/forgot-password | Request reset | Public |
 | POST | /auth/reset-password | Reset password | Public |
 | GET/PATCH | /students/me | Read/update profile | Student |

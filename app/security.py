@@ -1,4 +1,5 @@
 import hashlib
+import hmac
 import secrets
 from datetime import datetime, timedelta, timezone
 
@@ -37,3 +38,8 @@ def hash_qr_token(token: str) -> str:
 
 def hash_action_token(token: str) -> str:
     return hashlib.sha256(token.encode()).hexdigest()
+
+
+def hash_email_verification_code(student_id, code: str) -> str:
+    message = f"verify-email:{student_id}:{code}".encode()
+    return hmac.new(settings.jwt_secret_key.encode(), message, hashlib.sha256).hexdigest()

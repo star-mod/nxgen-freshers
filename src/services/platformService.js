@@ -19,6 +19,11 @@ export const authService = {
     const { data } = await apiClient.post('/auth/verify-email', payload)
     return data
   },
+  resendVerification: async (payload) => {
+    if (USE_MOCKS) return mockService.resendVerification(payload)
+    const { data } = await apiClient.post('/auth/resend-verification', payload)
+    return data
+  },
   forgotPassword: async (payload) => {
     if (USE_MOCKS) return mockService.forgotPassword(payload)
     const { data } = await apiClient.post('/auth/forgot-password', payload)
