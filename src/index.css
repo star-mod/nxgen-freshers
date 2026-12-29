@@ -145,6 +145,7 @@
 
   .glass-panel:hover,
   .glass-bar:hover {
+    transform: translateY(-3px) perspective(1000px) rotateX(0.35deg);
     box-shadow: 0 18px 44px rgba(30, 58, 95, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.98);
   }
 }
