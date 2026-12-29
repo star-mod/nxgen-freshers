@@ -73,7 +73,7 @@ export default function FeedbackPage() {
 
   return (
     <div className="space-y-8 max-w-4xl">
-      <div className="glass-panel rounded-3xl p-5 sm:p-6">
+      <div className="glass-heading rounded-3xl p-5 sm:p-6">
         <h1 className="font-display text-2xl font-bold text-slate-900">Event Feedback</h1>
         <p className="mt-1 text-sm text-slate-600">
           Share your experience for events you have attended to help us improve Prerana sessions.

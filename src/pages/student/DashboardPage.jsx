@@ -91,7 +91,7 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-8">
-      <div className="glass-panel rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="glass-heading rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <span className="text-xs font-semibold uppercase tracking-widest text-slate-800">
             Student Dashboard

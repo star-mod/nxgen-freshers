@@ -50,7 +50,7 @@ export default function AdminNotificationsPage() {
 
   return (
     <div className="space-y-6 max-w-4xl">
-      <div className="glass-panel rounded-3xl p-5 sm:p-6">
+      <div className="glass-heading rounded-3xl p-5 sm:p-6">
         <h1 className="font-display text-2xl font-bold text-slate-900">Notification Management</h1>
         <p className="mt-1 text-sm text-slate-600">
           Send event reminders or schedule updates and monitor delivery logs.
