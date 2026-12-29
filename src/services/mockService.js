@@ -177,6 +177,9 @@ export const mockService = {
 
   async rsvpEvent(eventId, user, intakeResponses = null) {
     await delay(280)
+    if (!user?.email_verified && !user?.email_verified_at) {
+      throw makeError(403, 'EMAIL_NOT_VERIFIED', 'Verify your email before registering for events.')
+    }
     const db = loadDb()
     const evtIdx = db.events.findIndex((e) => e.id === eventId)
     if (evtIdx === -1) throw makeError(404, 'EVENT_NOT_FOUND', 'Event not found.')

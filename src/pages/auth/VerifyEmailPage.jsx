@@ -2,11 +2,13 @@ import { useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { CheckCircle2, Loader2, MailCheck } from 'lucide-react'
 import BrandLogo from '../../components/BrandLogo'
+import { useAuth } from '../../hooks/useAuth'
 import { authService } from '../../services/platformService'
 
 export default function VerifyEmailPage() {
   const location = useLocation()
   const navigate = useNavigate()
+  const { markEmailVerified } = useAuth()
   const [searchParams] = useSearchParams()
   const isMockMode = (import.meta.env.VITE_USE_MOCKS ?? 'true') !== 'false'
   const [email, setEmail] = useState(location.state?.email || searchParams.get('email') || '')
@@ -15,6 +17,7 @@ export default function VerifyEmailPage() {
   const [verified, setVerified] = useState(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
+  const returnTo = location.state?.returnTo
 
   const handleVerify = async (e) => {
     e.preventDefault()
@@ -28,9 +31,10 @@ export default function VerifyEmailPage() {
     setBusy(true)
     try {
       const result = await authService.verifyEmail({ email: email.trim(), code })
+      markEmailVerified()
       setVerified(true)
       setNotice(result.message || 'Email verified.')
-      window.setTimeout(() => navigate('/profile-setup'), 900)
+      window.setTimeout(() => navigate(returnTo || '/profile-setup'), 900)
     } catch (err) {
       setError(err.detail || 'Could not verify that code.')
     } finally {

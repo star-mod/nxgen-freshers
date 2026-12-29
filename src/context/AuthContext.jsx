@@ -57,6 +57,13 @@ export function AuthProvider({ children }) {
     [user, token]
   )
 
+  const markEmailVerified = useCallback(() => {
+    setUser((current) => {
+      if (!current) return current
+      return { ...current, email_verified: true, email_verified_at: new Date().toISOString() }
+    })
+  }, [])
+
   const logout = useCallback(() => {
     clearStoredSession()
     setToken(null)
@@ -73,6 +80,7 @@ export function AuthProvider({ children }) {
         login,
         register,
         updateProfile,
+        markEmailVerified,
         logout,
       }}
     >

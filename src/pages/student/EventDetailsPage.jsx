@@ -60,6 +60,13 @@ export default function EventDetailsPage() {
       navigate('/login', { state: { from: { pathname: `/events/${eventId}` } } })
       return
     }
+    const isEmailVerified = Boolean(user?.email_verified_at || user?.email_verified)
+    if (user?.role === 'student' && !isEmailVerified) {
+      navigate('/verify-email', {
+        state: { email: user.email, returnTo: `/events/${eventId}` },
+      })
+      return
+    }
     setRsvpError('')
     setShowIntakeModal(true)
   }

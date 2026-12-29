@@ -71,4 +71,6 @@ Admins can read `/admin/registrations`, which includes student profile fields an
 
 Centralize Axios configuration, auth headers and error normalization. On 401, clear session and route to login; on 403, explain access denial. Show business states such as full, closed and duplicate registration. Keep mocks behind the same service interfaces as live calls. Backend seat counts/statuses are authoritative.
 
+Students may skip verification after signup, but RSVP requires a verified email. The website sends unverified students to the verification page when they start an RSVP; after code verification it returns them to the event so they can continue.
+
 Event listing accepts `q`, `category`, `college`, `starts_after`, `starts_before`, `limit` and `offset`. Events may have `target_colleges`; an unset list means open to all colleges. Error responses use `{ "detail": ..., "code": ... }`.

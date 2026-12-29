@@ -6,7 +6,6 @@ from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app.config import settings
 from app.dependencies import require_student
 from app.models import Attendance, Event, EventStatus, Registration, RegistrationStatus, Student
 from app.schemas import RegistrationRead, RsvpRequest
@@ -48,7 +47,7 @@ def registration_payload(db: Session, registration: Registration, *, qr_token: s
 @router.post("/events/{event_id}/registrations", response_model=RegistrationRead, status_code=201)
 def rsvp(event_id: uuid.UUID, background_tasks: BackgroundTasks, data: RsvpRequest | None = None,
          student: Student = Depends(require_student), db: Session = Depends(get_db)):
-    if settings.require_verified_email and not student.email_verified_at:
+    if not student.email_verified_at:
         raise HTTPException(403, "Verify your email before registering for events", headers={"X-Error-Code": "EMAIL_NOT_VERIFIED"})
     event = db.query(Event).filter(Event.id == event_id).with_for_update().first()
     now = datetime.now(timezone.utc)
