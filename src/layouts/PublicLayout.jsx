@@ -1,6 +1,6 @@
 import { Menu, X } from 'lucide-react'
 import { useState } from 'react'
-import { Link, NavLink, Outlet } from 'react-router-dom'
+import { Link, Outlet } from 'react-router-dom'
 import BrandLogo from '../components/BrandLogo'
 import { useAuth } from '../hooks/useAuth'
 
@@ -12,89 +12,109 @@ export default function PublicLayout() {
 
   return (
     <div className="min-h-screen flex flex-col text-slate-900">
-      <header className="sticky top-3 z-40 px-3 sm:px-6">
-        <div className="glass-bar mx-auto max-w-7xl rounded-2xl border px-2 sm:px-3">
-          <div className="flex items-center justify-between px-2 py-2.5 sm:px-3">
-            <BrandLogo to="/" inverse />
+      <header className="glass-bar sticky top-0 z-40 border-b">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6">
+          <BrandLogo to="/" />
 
-            <nav className="hidden md:flex items-center gap-1 text-sm font-medium">
-              <NavLink
-                to="/events"
-                className={({ isActive }) => `rounded-xl px-3 py-2 transition-colors ${isActive ? 'glass-nav-active' : 'text-slate-300 hover:bg-white/5 hover:text-white'}`}
-              >
-                Explore Events
-              </NavLink>
-              <a href="/#programme" className="rounded-xl px-3 py-2 text-slate-300 transition-colors hover:bg-white/5 hover:text-white">
-                Prerana Programme
-              </a>
-              <NavLink
-                to="/verify"
-                className={({ isActive }) => `rounded-xl px-3 py-2 transition-colors ${isActive ? 'glass-nav-active' : 'text-slate-300 hover:bg-white/5 hover:text-white'}`}
-              >
-                Verify Certificate
-              </NavLink>
-            </nav>
+          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-700">
+            <Link to="/events" className="hover:text-slate-700 transition-colors">
+              Explore Events
+            </Link>
+            <a href="/#programme" className="hover:text-slate-700 transition-colors">
+              Prerana Programme
+            </a>
+            <Link to="/verify" className="hover:text-slate-700 transition-colors">
+              Verify Certificate
+            </Link>
+          </nav>
 
-            <div className="hidden md:flex items-center gap-2">
+          <div className="hidden md:flex items-center gap-3">
+            {isAuthenticated ? (
+              <Link
+                to={homePath}
+                className="rounded-xl bg-gradient-to-r from-orange-600 to-rose-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-orange-500/25 hover:opacity-95"
+              >
+                Open Portal
+              </Link>
+            ) : (
+              <>
+                <Link
+                  to="/login?role=admin"
+                  className="rounded-xl px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-white/70"
+                >
+                  Admin Login
+                </Link>
+                <Link
+                  to="/login"
+                  className="rounded-xl px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-white/70"
+                >
+                  Log in
+                </Link>
+                <Link
+                  to="/signup"
+                  className="rounded-xl bg-gradient-to-r from-orange-600 to-rose-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-orange-500/25 hover:opacity-95"
+                >
+                  Get Started
+                </Link>
+              </>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            className="md:hidden rounded-xl p-2 text-slate-700 hover:bg-white/70"
+            aria-label="Toggle navigation"
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+
+        {open && (
+          <div className="md:hidden border-t border-white/60 bg-white/80 backdrop-blur-2xl px-4 py-4 space-y-3">
+            <Link to="/events" onClick={() => setOpen(false)} className="block text-sm font-medium text-slate-800">
+              Explore Events
+            </Link>
+            <Link to="/verify" onClick={() => setOpen(false)} className="block text-sm font-medium text-slate-800">
+              Verify Certificate
+            </Link>
+            <div className="pt-2 flex gap-2">
               {isAuthenticated ? (
-                <Link to={homePath} className="rounded-xl bg-emerald-300 px-4 py-2 text-sm font-semibold text-slate-950 shadow-[0_4px_18px_rgba(163,230,53,0.12)] hover:bg-emerald-200">
+                <Link
+                  to={homePath}
+                  onClick={() => setOpen(false)}
+                  className="w-full text-center rounded-xl bg-orange-600 px-4 py-2 text-sm font-semibold text-white"
+                >
                   Open Portal
                 </Link>
               ) : (
                 <>
-                  <Link to="/login?role=admin" className="rounded-xl px-3 py-2 text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white">
+                  <Link
+                    to="/login?role=admin"
+                    onClick={() => setOpen(false)}
+                    className="flex-1 text-center rounded-xl border border-orange-300 bg-white/70 px-3 py-2 text-xs font-semibold text-slate-800"
+                  >
                     Admin Login
                   </Link>
-                  <Link to="/login" className="rounded-xl px-3 py-2 text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white">
+                  <Link
+                    to="/login"
+                    onClick={() => setOpen(false)}
+                    className="flex-1 text-center rounded-xl border border-slate-300 bg-white/70 px-3 py-2 text-xs font-semibold text-slate-800"
+                  >
                     Log in
                   </Link>
-                  <Link to="/signup" className="rounded-xl bg-emerald-300 px-4 py-2 text-sm font-semibold text-slate-950 shadow-[0_4px_18px_rgba(163,230,53,0.12)] hover:bg-emerald-200">
-                    Get Started
+                  <Link
+                    to="/signup"
+                    onClick={() => setOpen(false)}
+                    className="flex-1 text-center rounded-xl bg-orange-600 px-3 py-2 text-xs font-semibold text-white"
+                  >
+                    Sign up
                   </Link>
                 </>
               )}
             </div>
-
-            <button
-              type="button"
-              onClick={() => setOpen((v) => !v)}
-              className="md:hidden rounded-xl p-2 text-slate-200 hover:bg-white/10 hover:text-white"
-              aria-label="Toggle navigation"
-            >
-              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
           </div>
-
-          {open && (
-            <div className="glass-bar-menu md:hidden mb-2 rounded-xl border px-3 py-3 space-y-2">
-              <Link to="/events" onClick={() => setOpen(false)} className="block rounded-xl px-3 py-2 text-sm font-medium text-slate-100 hover:bg-white/5 hover:text-emerald-200">
-                Explore Events
-              </Link>
-              <Link to="/verify" onClick={() => setOpen(false)} className="block rounded-xl px-3 py-2 text-sm font-medium text-slate-100 hover:bg-white/5 hover:text-emerald-200">
-                Verify Certificate
-              </Link>
-              <div className="flex gap-2 pt-1">
-                {isAuthenticated ? (
-                  <Link to={homePath} onClick={() => setOpen(false)} className="w-full rounded-xl bg-emerald-300 px-4 py-2 text-center text-sm font-semibold text-slate-950">
-                    Open Portal
-                  </Link>
-                ) : (
-                  <>
-                    <Link to="/login?role=admin" onClick={() => setOpen(false)} className="flex-1 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-center text-xs font-semibold text-slate-100">
-                      Admin Login
-                    </Link>
-                    <Link to="/login" onClick={() => setOpen(false)} className="flex-1 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-center text-xs font-semibold text-slate-100">
-                      Log in
-                    </Link>
-                    <Link to="/signup" onClick={() => setOpen(false)} className="flex-1 rounded-xl bg-emerald-300 px-3 py-2 text-center text-xs font-semibold text-slate-950">
-                      Sign up
-                    </Link>
-                  </>
-                )}
-              </div>
-            </div>
-          )}
-        </div>
+        )}
       </header>
 
       <main className="flex-1">
