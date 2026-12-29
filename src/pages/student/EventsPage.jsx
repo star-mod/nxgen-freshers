@@ -138,7 +138,7 @@ export default function EventsPage() {
                 setCategory('all')
                 setCollege('all')
               }}
-              className="rounded-xl bg-orange-600 px-4 py-2 text-xs font-semibold text-white hover:bg-orange-500"
+              className="rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-500"
             >
               Reset filters
             </button>

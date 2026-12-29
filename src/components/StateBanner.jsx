@@ -19,7 +19,7 @@ export function ErrorState({ message = 'Something went wrong.', onRetry }) {
         <button
           type="button"
           onClick={onRetry}
-          className="mt-4 inline-flex items-center gap-2 rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-500"
+          className="mt-4 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-500"
         >
           <RefreshCw className="h-3.5 w-3.5" />
           Try again

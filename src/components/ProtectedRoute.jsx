@@ -25,7 +25,7 @@ export default function ProtectedRoute({ children, allowedRoles }) {
           <div className="mt-6 flex justify-center gap-3">
             <Link
               to={homePath}
-              className="rounded-xl bg-orange-600 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-500 shadow-md shadow-orange-500/20"
+              className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-500 shadow-md shadow-blue-500/20"
             >
               Go to my home
             </Link>

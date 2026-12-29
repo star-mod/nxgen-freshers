@@ -365,7 +365,7 @@ export default function AdminCertificatesPage() {
 
                 <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4">
                   <p className="text-xs text-slate-500">Eligible recipients: {selectedEvent.eligible ? (selectedEvent.sendable_count ?? Math.max(0, selectedEvent.attendee_count - selectedEvent.issued_count)) : 0}</p>
-                  <button type="button" onClick={sendCertificates} disabled={!selectedEvent.eligible || !previewReady || !approved || busy === 'send'} className="inline-flex items-center gap-2 rounded-xl bg-orange-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-orange-500 disabled:cursor-not-allowed disabled:opacity-50">
+                  <button type="button" onClick={sendCertificates} disabled={!selectedEvent.eligible || !previewReady || !approved || busy === 'send'} className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50">
                     <Send className="h-4 w-4" />
                     {busy === 'send' ? 'Sending certificates...' : 'Send certificates'}
                   </button>

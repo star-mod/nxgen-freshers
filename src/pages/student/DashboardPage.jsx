@@ -105,7 +105,7 @@ export default function DashboardPage() {
         </div>
         <Link
           to="/events"
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-orange-600 to-rose-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-orange-500/20 hover:opacity-95 self-start sm:self-auto"
+          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 hover:opacity-95 self-start sm:self-auto"
         >
           Browse Events
           <ArrowRight className="h-4 w-4" />
@@ -163,7 +163,7 @@ export default function DashboardPage() {
                   {reg.ticket_available && (
                     <Link
                       to={`/tickets/${reg.registration_id}`}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-orange-500/15 border border-orange-400/40 px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-orange-500/25 self-start sm:self-auto"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-blue-500/10 border border-blue-300/50 px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-blue-500/25 self-start sm:self-auto"
                     >
                       <QrCode className="h-3.5 w-3.5" />
                       QR Ticket

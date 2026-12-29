@@ -92,7 +92,7 @@ export default function StudentLayout() {
         <button
           type="button"
           onClick={handleLogout}
-          className="mt-6 flex items-center gap-2.5 rounded-xl border border-rose-200 bg-white/60 px-3.5 py-2.5 text-sm font-medium text-rose-600 hover:bg-rose-50"
+          className="mt-6 flex items-center gap-2.5 rounded-xl border border-blue-200 bg-white/65 px-3.5 py-2.5 text-sm font-medium text-blue-700 hover:bg-blue-50"
         >
           <LogOut className="h-4 w-4" />
           Sign out

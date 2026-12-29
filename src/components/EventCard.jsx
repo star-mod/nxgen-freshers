@@ -59,7 +59,7 @@ export default function EventCard({ event, registration }) {
           <span className="text-[11px] font-medium text-slate-500">By {event.organizer}</span>
           <Link
             to={`/events/${event.id}`}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-orange-600 to-rose-500 px-3.5 py-1.5 text-xs font-semibold text-white shadow-md shadow-orange-500/20 hover:opacity-95 transition-opacity"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white shadow-md shadow-blue-500/20 hover:opacity-95 transition-opacity"
           >
             {registration ? 'View Ticket / Details' : 'View & RSVP'}
             <ArrowRight className="h-3.5 w-3.5" />

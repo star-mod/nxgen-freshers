@@ -97,7 +97,7 @@ export default function CertificatesPage() {
                     type="button"
                     onClick={() => handleDownload(cert)}
                     disabled={state === 'preparing'}
-                    className="inline-flex items-center gap-2 rounded-xl bg-orange-600 px-4 py-2 text-xs font-semibold text-white hover:bg-orange-500 disabled:opacity-60 shadow-md shadow-orange-500/20"
+                    className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-500 disabled:opacity-60 shadow-md shadow-blue-500/20"
                   >
                     {state === 'preparing' ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />

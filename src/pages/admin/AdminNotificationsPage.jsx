@@ -78,7 +78,7 @@ export default function AdminNotificationsPage() {
         <button
           type="submit"
           disabled={sending}
-          className="inline-flex items-center gap-2 rounded-xl bg-orange-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-orange-500 shadow-md shadow-orange-500/20"
+          className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-blue-500 shadow-md shadow-blue-500/20"
         >
           <Send className="h-3.5 w-3.5" />
           {sending ? 'Sending...' : 'Broadcast Notification'}
