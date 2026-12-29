@@ -55,16 +55,7 @@ export default function LiquidCursorBackground() {
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 72% 52% at 4% 0%, rgba(224, 242, 254, 0.72), transparent 72%), radial-gradient(ellipse 54% 48% at 100% 78%, rgba(237, 233, 254, 0.58), transparent 72%), linear-gradient(145deg, #f8fafc 0%, #f1f5f9 58%, #f8fafc 100%)',
-        }}
-      />
-      <div
-        className="absolute inset-0 opacity-[0.12]"
-        style={{
-          backgroundImage:
-            'linear-gradient(rgba(100, 116, 139, 0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(100, 116, 139, 0.12) 1px, transparent 1px)',
-          backgroundSize: '72px 72px',
-          maskImage: 'linear-gradient(to bottom, black, transparent 78%)',
+            'radial-gradient(ellipse 72% 52% at 4% 0%, rgba(224, 242, 254, 0.82), transparent 72%), radial-gradient(ellipse 54% 48% at 100% 78%, rgba(191, 219, 254, 0.38), transparent 72%), linear-gradient(145deg, #f8fafc 0%, #f1f5f9 58%, #f8fafc 100%)',
         }}
       />
 
@@ -77,32 +68,32 @@ export default function LiquidCursorBackground() {
           <div
             className="absolute inset-0 rounded-[2rem] border border-white/80"
             style={{
-              background: 'linear-gradient(135deg, rgba(255,255,255,0.62), rgba(224,242,254,0.24) 48%, rgba(191,219,254,0.14))',
-              boxShadow: '0 26px 70px rgba(71, 85, 105, 0.09), inset 0 1px 0 rgba(255,255,255,0.95)',
-              backdropFilter: 'blur(3px) saturate(150%)',
+              background: 'linear-gradient(135deg, rgba(255,255,255,0.72), rgba(224,242,254,0.34) 48%, rgba(191,219,254,0.22))',
+              boxShadow: '0 26px 70px rgba(71, 85, 105, 0.08), inset 0 1px 0 rgba(255,255,255,0.98), inset 0 -1px 0 rgba(191,219,254,0.3)',
+              backdropFilter: 'blur(10px) saturate(165%)',
             }}
           />
-          <div className="absolute left-8 right-8 top-7 h-px bg-gradient-to-r from-transparent via-white/80 to-transparent" />
+          <div className="absolute left-8 right-8 top-7 h-px bg-gradient-to-r from-transparent via-white to-transparent" />
           <div
             className="absolute bottom-5 left-7 right-7 h-14 rounded-2xl border border-white/65"
             style={{
               transform: 'translateZ(18px)',
-              background: 'linear-gradient(120deg, rgba(255,255,255,0.30), rgba(219,234,254,0.10))',
+              background: 'linear-gradient(120deg, rgba(255,255,255,0.42), rgba(219,234,254,0.22))',
             }}
           />
         </div>
 
         <div
           ref={middlePlaneRef}
-          className="absolute -bottom-20 -left-24 h-48 w-72 opacity-35 sm:bottom-[12%] sm:left-[5%] sm:h-56 sm:w-[25rem]"
+          className="absolute -bottom-20 -left-24 h-48 w-72 opacity-38 sm:bottom-[12%] sm:left-[5%] sm:h-56 sm:w-[25rem]"
           style={{ ...planeStyle, transform: 'translate3d(0, 0, 18px) rotateX(4deg) rotateY(12deg) rotateZ(12deg)' }}
         >
           <div
             className="absolute inset-0 rounded-[2rem] border border-white/75"
             style={{
-              background: 'linear-gradient(145deg, rgba(255,255,255,0.56), rgba(224,242,254,0.18) 54%, rgba(237,233,254,0.14))',
-              boxShadow: '0 22px 60px rgba(71, 85, 105, 0.08), inset 0 1px 0 rgba(255,255,255,0.92)',
-              backdropFilter: 'blur(3px) saturate(150%)',
+              background: 'linear-gradient(145deg, rgba(255,255,255,0.66), rgba(224,242,254,0.26) 54%, rgba(191,219,254,0.18))',
+              boxShadow: '0 22px 60px rgba(71, 85, 105, 0.07), inset 0 1px 0 rgba(255,255,255,0.96), inset 0 -1px 0 rgba(191,219,254,0.24)',
+              backdropFilter: 'blur(12px) saturate(170%)',
             }}
           />
           <div className="absolute bottom-7 left-8 top-7 w-px bg-gradient-to-b from-transparent via-white/80 to-transparent" />
@@ -116,9 +107,9 @@ export default function LiquidCursorBackground() {
           <div
             className="absolute inset-0 rounded-[1.75rem] border border-white/80"
             style={{
-              background: 'linear-gradient(130deg, rgba(255,255,255,0.52), rgba(219,234,254,0.17))',
-              boxShadow: '0 20px 48px rgba(71, 85, 105, 0.08), inset 0 1px 0 rgba(255,255,255,0.9)',
-              backdropFilter: 'blur(4px) saturate(155%)',
+              background: 'linear-gradient(130deg, rgba(255,255,255,0.66), rgba(219,234,254,0.28))',
+              boxShadow: '0 20px 48px rgba(71, 85, 105, 0.06), inset 0 1px 0 rgba(255,255,255,0.96), inset 0 -1px 0 rgba(191,219,254,0.22)',
+              backdropFilter: 'blur(14px) saturate(175%)',
             }}
           />
         </div>
