@@ -3,7 +3,7 @@ import { AlertTriangle, Inbox, Loader2, RefreshCw } from 'lucide-react'
 export function LoadingState({ message = 'Loading data...' }) {
   return (
     <div className="glass-panel rounded-3xl p-10 text-center">
-      <Loader2 className="mx-auto h-8 w-8 animate-spin text-orange-600" />
+      <Loader2 className="mx-auto h-8 w-8 animate-spin text-slate-700" />
       <p className="mt-3 text-sm text-slate-600">{message}</p>
     </div>
   )
@@ -19,7 +19,7 @@ export function ErrorState({ message = 'Something went wrong.', onRetry }) {
         <button
           type="button"
           onClick={onRetry}
-          className="mt-4 inline-flex items-center gap-2 rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-500"
+          className="mt-4 inline-flex items-center gap-2 rounded-xl bg-blue-400 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-300"
         >
           <RefreshCw className="h-3.5 w-3.5" />
           Try again

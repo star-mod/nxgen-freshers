@@ -67,7 +67,7 @@ export default function DashboardPage() {
       label: 'Upcoming Registrations',
       value: data.upcoming.length,
       icon: Ticket,
-      color: 'text-orange-700 bg-orange-500/15',
+      color: 'text-slate-800 bg-orange-500/15',
     },
     {
       label: 'Events Attended',
@@ -91,9 +91,9 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-8">
-      <div className="glass-panel rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="glass-heading rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span className="text-xs font-semibold uppercase tracking-widest text-orange-700">
+          <span className="text-xs font-semibold uppercase tracking-widest text-slate-800">
             Student Dashboard
           </span>
           <h1 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-slate-900">
@@ -105,7 +105,7 @@ export default function DashboardPage() {
         </div>
         <Link
           to="/events"
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-orange-600 to-rose-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-orange-500/20 hover:opacity-95 self-start sm:self-auto"
+          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-br from-sky-400 via-blue-400 to-indigo-400 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-sky-400/20 hover:opacity-95 self-start sm:self-auto"
         >
           Browse Events
           <ArrowRight className="h-4 w-4" />
@@ -130,14 +130,14 @@ export default function DashboardPage() {
         <section className="lg:col-span-2 glass-panel rounded-3xl p-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-display text-lg font-bold text-slate-900">Upcoming Registrations</h2>
-            <Link to="/registrations" className="text-xs font-semibold text-orange-700 hover:underline">
+            <Link to="/registrations" className="text-xs font-semibold text-slate-800 hover:underline">
               View all
             </Link>
           </div>
           {data.upcoming.length === 0 ? (
             <p className="text-sm text-slate-600 py-6">
               No upcoming registrations yet.{' '}
-              <Link to="/events" className="text-orange-700 font-semibold underline">
+              <Link to="/events" className="text-slate-800 font-semibold underline">
                 Explore events
               </Link>{' '}
               to reserve your seat!
@@ -163,7 +163,7 @@ export default function DashboardPage() {
                   {reg.ticket_available && (
                     <Link
                       to={`/tickets/${reg.registration_id}`}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-orange-500/15 border border-orange-400/40 px-3 py-1.5 text-xs font-semibold text-orange-700 hover:bg-orange-500/25 self-start sm:self-auto"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-sky-200/55 border border-white/90 backdrop-blur-xl shadow-[0_8px_24px_rgba(59,130,246,0.12),inset_0_1px_0_rgba(255,255,255,0.95)] px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-blue-300/25 self-start sm:self-auto"
                     >
                       <QrCode className="h-3.5 w-3.5" />
                       QR Ticket
@@ -175,16 +175,16 @@ export default function DashboardPage() {
           )}
         </section>
 
-        <section className="glass-panel rounded-3xl p-6">
-          <div className="flex items-center gap-2 mb-4">
-            <Bell className="h-4 w-4 text-orange-600" />
-            <h2 className="font-display text-lg font-bold text-slate-900">Recent Notifications</h2>
+        <section className="glass-panel min-w-0 rounded-3xl p-6">
+          <div className="mb-4 flex min-w-0 items-center gap-2">
+            <Bell className="h-4 w-4 text-slate-700" />
+            <h2 className="min-w-0 font-display text-lg font-bold text-slate-900">Recent Notifications</h2>
           </div>
           <div className="space-y-3">
             {data.notifications.map((n) => (
-              <div key={n.id} className="rounded-2xl border border-white/80 bg-white/60 p-3.5">
-                <div className="text-xs font-semibold text-slate-900">{n.title}</div>
-                <p className="mt-1 text-xs text-slate-600 leading-relaxed">{n.message}</p>
+              <div key={n.id} className="min-w-0 rounded-2xl border border-white/80 bg-white/60 p-3.5">
+                <div className="break-words text-xs font-semibold text-slate-900 [overflow-wrap:anywhere]">{n.title}</div>
+                <p className="mt-1 break-words text-xs text-slate-600 leading-relaxed [overflow-wrap:anywhere]">{n.message}</p>
               </div>
             ))}
           </div>

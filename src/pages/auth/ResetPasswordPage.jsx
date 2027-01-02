@@ -73,7 +73,7 @@ export default function ResetPasswordPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-orange-600 py-2.5 text-sm font-semibold text-white hover:bg-orange-500"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-blue-400 py-2.5 text-sm font-semibold text-white hover:bg-blue-300"
               >
                 {loading && <Loader2 className="h-4 w-4 animate-spin" />}
                 Update Password
@@ -81,7 +81,7 @@ export default function ResetPasswordPage() {
             </form>
           )}
           <p className="mt-4 text-center text-xs text-slate-600">
-            <Link to="/login" className="text-orange-700 font-medium hover:underline">
+            <Link to="/login" className="text-slate-800 font-medium hover:underline">
               Return to Sign in
             </Link>
           </p>

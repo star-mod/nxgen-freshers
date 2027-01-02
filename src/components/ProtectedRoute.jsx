@@ -20,12 +20,12 @@ export default function ProtectedRoute({ children, allowedRoles }) {
           </div>
           <h1 className="font-display text-xl font-bold text-slate-900">Access Denied (403)</h1>
           <p className="mt-2 text-sm text-slate-600">
-            Your current role (<span className="text-orange-700 font-semibold">{user?.role}</span>) does not have permission to view this page.
+            Your current role (<span className="text-slate-800 font-semibold">{user?.role}</span>) does not have permission to view this page.
           </p>
           <div className="mt-6 flex justify-center gap-3">
             <Link
               to={homePath}
-              className="rounded-xl bg-orange-600 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-500 shadow-md shadow-orange-500/20"
+              className="rounded-xl bg-blue-400 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-300 shadow-md shadow-sky-400/20"
             >
               Go to my home
             </Link>

@@ -52,7 +52,7 @@ export default function ForgotPasswordPage() {
                 <p>{sentMessage}</p>
                 <Link
                   to={developmentResetToken ? `/reset-password?token=${encodeURIComponent(developmentResetToken)}` : '/reset-password'}
-                  className="mt-2 inline-block text-xs font-semibold text-orange-700 underline"
+                  className="mt-2 inline-block text-xs font-semibold text-slate-800 underline"
                 >
                   Continue to Reset Password
                 </Link>
@@ -74,7 +74,7 @@ export default function ForgotPasswordPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-orange-600 py-2.5 text-sm font-semibold text-white hover:bg-orange-500"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-blue-400 py-2.5 text-sm font-semibold text-white hover:bg-blue-300"
               >
                 {loading && <Loader2 className="h-4 w-4 animate-spin" />}
                 Send Reset Link
@@ -83,7 +83,7 @@ export default function ForgotPasswordPage() {
           )}
 
           <p className="mt-5 text-center text-xs text-slate-600">
-            <Link to="/login" className="text-orange-700 font-medium hover:underline">
+            <Link to="/login" className="text-slate-800 font-medium hover:underline">
               Back to Sign in
             </Link>
           </p>

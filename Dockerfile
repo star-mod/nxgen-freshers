@@ -4,6 +4,7 @@ COPY package.json package-lock.json ./
 RUN npm ci
 COPY index.html vite.config.js ./
 COPY src ./src
+COPY public ./public
 ARG VITE_API_URL=""
 ARG VITE_USE_MOCKS=false
 ARG VITE_GOOGLE_MAPS_API_KEY=""

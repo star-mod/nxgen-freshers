@@ -53,7 +53,7 @@ export default function CertificatesPage() {
 
   return (
     <div className="space-y-6">
-      <div>
+      <div className="glass-heading rounded-3xl p-5 sm:p-6">
         <h1 className="font-display text-2xl font-bold text-slate-900">My Certificates</h1>
         <p className="mt-1 text-sm text-slate-600">
           Download eligible certificates and share your unique verification ID.
@@ -86,7 +86,7 @@ export default function CertificatesPage() {
                   </p>
                   <div className="mt-4 rounded-xl bg-white/70 border border-white px-3 py-2 text-xs">
                     <span className="text-slate-500">Verification ID: </span>
-                    <span className="font-mono font-semibold text-orange-700">
+                    <span className="font-mono font-semibold text-slate-800">
                       {cert.verification_id}
                     </span>
                   </div>
@@ -97,7 +97,7 @@ export default function CertificatesPage() {
                     type="button"
                     onClick={() => handleDownload(cert)}
                     disabled={state === 'preparing'}
-                    className="inline-flex items-center gap-2 rounded-xl bg-orange-600 px-4 py-2 text-xs font-semibold text-white hover:bg-orange-500 disabled:opacity-60 shadow-md shadow-orange-500/20"
+                    className="inline-flex items-center gap-2 rounded-xl bg-blue-400 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-300 disabled:opacity-60 shadow-md shadow-sky-400/20"
                   >
                     {state === 'preparing' ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />

@@ -91,7 +91,7 @@ export default function GoogleMapsPlacePicker({ venue, googlePlaceId, onPlaceSel
               href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venue || 'Selected place')}&query_place_id=${encodeURIComponent(selectedPlaceId)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-1 inline-block font-semibold text-orange-700 hover:text-orange-600"
+              className="mt-1 inline-block font-semibold text-slate-800 hover:text-slate-700"
             >
               Open selected place in Google Maps
             </a>

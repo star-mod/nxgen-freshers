@@ -18,7 +18,8 @@ This is a coordination draft. Confirm paths, field names, status codes and respo
 |---|---|---|---|
 | POST | /auth/register | Create student account | Public |
 | POST | /auth/login | Authenticate | Public |
-| POST | /auth/verify-email | Verify email token | Public |
+| POST | /auth/verify-email | Verify a four-digit email code | Public |
+| POST | /auth/resend-verification | Resend an email verification code | Public |
 | POST | /auth/forgot-password | Request reset | Public |
 | POST | /auth/reset-password | Reset password | Public |
 | GET/PATCH | /students/me | Read/update profile | Student |
@@ -50,3 +51,5 @@ This is a coordination draft. Confirm paths, field names, status codes and respo
 ## Frontend behavior
 
 Centralize Axios configuration, auth headers and error normalization. On 401, clear session and route to login; on 403, explain access denial. Show business states such as full, closed and duplicate registration. Keep mocks behind the same service interfaces as live calls. Backend seat counts/statuses are authoritative.
+
+Students may skip verification after signup, but RSVP requires a verified email. The website sends unverified students to the verification page when they start an RSVP; after code verification it returns them to the event so they can continue.

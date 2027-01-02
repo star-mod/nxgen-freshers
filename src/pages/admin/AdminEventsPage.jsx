@@ -179,7 +179,7 @@ export default function AdminEventsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="glass-heading flex flex-wrap items-center justify-between gap-4 rounded-3xl p-5 sm:p-6">
         <div>
           <h1 className="font-display text-2xl font-bold text-slate-900">
             Events &amp; Registrations
@@ -200,7 +200,7 @@ export default function AdminEventsPage() {
           <button
             type="button"
             onClick={() => setEditing(createEmptyForm())}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-orange-600 to-rose-500 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-orange-500/20"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-br from-sky-400 via-blue-400 to-indigo-400 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-sky-400/20"
           >
             <Plus className="h-4 w-4" />
             New Event
@@ -405,7 +405,7 @@ export default function AdminEventsPage() {
             <button
               type="submit"
               disabled={saving}
-              className="rounded-xl bg-orange-600 px-5 py-2 text-xs font-semibold text-white hover:bg-orange-500"
+              className="rounded-xl bg-blue-400 px-5 py-2 text-xs font-semibold text-white hover:bg-blue-300"
             >
               {saving ? 'Saving...' : 'Save Event'}
             </button>
@@ -452,7 +452,7 @@ export default function AdminEventsPage() {
                 <button
                   type="button"
                   onClick={() => togglePublish(evt)}
-                  className="rounded-lg border border-white/80 bg-white/70 px-3 py-1.5 text-xs font-semibold text-orange-700 hover:bg-white"
+                  className="rounded-lg border border-white/80 bg-white/70 px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-white"
                 >
                   {evt.status === 'published' ? 'Unpublish' : 'Publish'}
                 </button>

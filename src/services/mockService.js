@@ -89,15 +89,33 @@ export const mockService = {
       message: 'Account created. Please verify your email to continue.',
       user: newUser,
       access_token: `mock-jwt-${newUser.id}-${Date.now()}`,
+      development_verification_code: '1234',
     }
   },
 
-  async verifyEmail({ token }) {
+  async verifyEmail({ email, code }) {
     await delay()
-    if (!token || token.length < 4) {
-      throw makeError(400, 'INVALID_TOKEN', 'Verification token is invalid or expired.')
+    const db = loadDb()
+    const user = db.users.find((item) => item.email.toLowerCase() === String(email || '').trim().toLowerCase())
+    if (!user || code !== '1234') {
+      throw makeError(400, 'INVALID_CODE', 'That code is invalid or expired.')
     }
+    user.email_verified = true
+    saveDb(db)
     return { verified: true, message: 'Email verified successfully.' }
+  },
+
+  async resendVerification({ email }) {
+    await delay()
+    const db = loadDb()
+    const user = db.users.find((item) => item.email.toLowerCase() === String(email || '').trim().toLowerCase())
+    if (!user || user.email_verified) {
+      return { message: 'If the account exists and needs verification, a new code will be sent.' }
+    }
+    return {
+      message: 'A new demo verification code is ready.',
+      development_verification_code: '1234',
+    }
   },
 
   async forgotPassword({ email }) {
@@ -159,6 +177,9 @@ export const mockService = {
 
   async rsvpEvent(eventId, user, intakeResponses = null) {
     await delay(280)
+    if (!user?.email_verified && !user?.email_verified_at) {
+      throw makeError(403, 'EMAIL_NOT_VERIFIED', 'Verify your email before registering for events.')
+    }
     const db = loadDb()
     const evtIdx = db.events.findIndex((e) => e.id === eventId)
     if (evtIdx === -1) throw makeError(404, 'EVENT_NOT_FOUND', 'Event not found.')

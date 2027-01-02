@@ -34,7 +34,7 @@ class Settings(BaseSettings):
             if not self.require_verified_email:
                 raise ValueError("Set REQUIRE_VERIFIED_EMAIL=true in production")
             if not self.smtp_host or not self.email_from:
-                raise ValueError("Configure SMTP_HOST and EMAIL_FROM in production to deliver account verification links")
+                raise ValueError("Configure SMTP_HOST and EMAIL_FROM in production to deliver account verification codes")
         return self
 
     @property

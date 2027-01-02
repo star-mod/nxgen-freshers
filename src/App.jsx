@@ -1,4 +1,5 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
+import { useAuth } from './hooks/useAuth'
 import LiquidCursorBackground from './components/LiquidCursorBackground'
 import ProtectedRoute from './components/ProtectedRoute'
 import AdminLayout from './layouts/AdminLayout'
@@ -26,6 +27,18 @@ import FeedbackPage from './pages/student/FeedbackPage'
 import QrTicketPage from './pages/student/QrTicketPage'
 import RegistrationsPage from './pages/student/RegistrationsPage'
 
+function HomeRoute() {
+  const { user } = useAuth()
+  if (user?.role === 'student') return <Navigate to="/dashboard" replace />
+  if (user?.role === 'admin') return <Navigate to="/admin" replace />
+  return <LandingPage />
+}
+
+function EventsLayout() {
+  const { user } = useAuth()
+  return user?.role === 'student' ? <StudentLayout /> : <PublicLayout />
+}
+
 export default function App() {
   return (
     <>
@@ -34,11 +47,14 @@ export default function App() {
         <Routes>
       {/* Public routes */}
       <Route element={<PublicLayout />}>
-        <Route path="/" element={<LandingPage />} />
-        <Route path="/events" element={<EventsPage />} />
-        <Route path="/events/:eventId" element={<EventDetailsPage />} />
+        <Route path="/" element={<HomeRoute />} />
         <Route path="/verify" element={<VerifyCertificatePage />} />
         <Route path="/verify/:verificationId" element={<VerifyCertificatePage />} />
+      </Route>
+
+      <Route element={<EventsLayout />}>
+        <Route path="/events" element={<EventsPage />} />
+        <Route path="/events/:eventId" element={<EventDetailsPage />} />
       </Route>
 
       {/* Auth routes */}

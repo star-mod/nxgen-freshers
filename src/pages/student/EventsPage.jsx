@@ -67,8 +67,8 @@ export default function EventsPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-6">
-      <div>
-        <span className="text-xs font-semibold uppercase tracking-widest text-orange-700">
+      <div className="glass-heading rounded-3xl p-5 sm:p-6">
+        <span className="text-xs font-semibold uppercase tracking-widest text-slate-800">
           Campus Discovery
         </span>
         <h1 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-slate-900">
@@ -138,7 +138,7 @@ export default function EventsPage() {
                 setCategory('all')
                 setCollege('all')
               }}
-              className="rounded-xl bg-orange-600 px-4 py-2 text-xs font-semibold text-white hover:bg-orange-500"
+              className="rounded-xl bg-blue-400 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-300"
             >
               Reset filters
             </button>

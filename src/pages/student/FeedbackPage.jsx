@@ -73,7 +73,7 @@ export default function FeedbackPage() {
 
   return (
     <div className="space-y-8 max-w-4xl">
-      <div>
+      <div className="glass-heading rounded-3xl p-5 sm:p-6">
         <h1 className="font-display text-2xl font-bold text-slate-900">Event Feedback</h1>
         <p className="mt-1 text-sm text-slate-600">
           Share your experience for events you have attended to help us improve Prerana sessions.
@@ -95,7 +95,7 @@ export default function FeedbackPage() {
       ) : (
         <form onSubmit={handleSubmit} className="glass-panel rounded-3xl p-6 space-y-5">
           <h2 className="font-display text-lg font-bold text-slate-900 flex items-center gap-2">
-            <MessageSquare className="h-5 w-5 text-orange-600" />
+            <MessageSquare className="h-5 w-5 text-slate-700" />
             Submit Feedback
           </h2>
 
@@ -171,7 +171,7 @@ export default function FeedbackPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-orange-600 to-rose-500 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-orange-500/20 hover:opacity-95 disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-br from-sky-400 via-blue-400 to-indigo-400 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-sky-400/20 hover:opacity-95 disabled:opacity-60"
           >
             {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
             Submit Feedback

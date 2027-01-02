@@ -12,18 +12,15 @@ export default function PublicLayout() {
 
   return (
     <div className="min-h-screen flex flex-col text-slate-900">
-      <header className="sticky top-0 z-40 border-b border-white/60 bg-white/65 backdrop-blur-2xl shadow-sm shadow-rose-900/5">
+      <header className="glass-bar sticky top-0 z-40 border-b">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6">
           <BrandLogo to="/" />
 
           <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-700">
-            <Link to="/events" className="hover:text-orange-600 transition-colors">
+            <Link to="/events" className="hover:text-slate-700 transition-colors">
               Explore Events
             </Link>
-            <a href="/#programme" className="hover:text-orange-600 transition-colors">
-              Prerana Programme
-            </a>
-            <Link to="/verify" className="hover:text-orange-600 transition-colors">
+            <Link to="/verify" className="hover:text-slate-700 transition-colors">
               Verify Certificate
             </Link>
           </nav>
@@ -32,7 +29,7 @@ export default function PublicLayout() {
             {isAuthenticated ? (
               <Link
                 to={homePath}
-                className="rounded-xl bg-gradient-to-r from-orange-600 to-rose-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-orange-500/25 hover:opacity-95"
+                className="rounded-xl bg-gradient-to-br from-sky-400 via-blue-400 to-indigo-400 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-sky-400/25 hover:opacity-95"
               >
                 Open Portal
               </Link>
@@ -40,7 +37,7 @@ export default function PublicLayout() {
               <>
                 <Link
                   to="/login?role=admin"
-                  className="rounded-xl px-4 py-2 text-sm font-semibold text-orange-700 hover:bg-white/70"
+                  className="rounded-xl px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-white/70"
                 >
                   Admin Login
                 </Link>
@@ -52,7 +49,7 @@ export default function PublicLayout() {
                 </Link>
                 <Link
                   to="/signup"
-                  className="rounded-xl bg-gradient-to-r from-orange-600 to-rose-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-orange-500/25 hover:opacity-95"
+                  className="rounded-xl bg-gradient-to-br from-sky-400 via-blue-400 to-indigo-400 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-sky-400/25 hover:opacity-95"
                 >
                   Get Started
                 </Link>
@@ -83,7 +80,7 @@ export default function PublicLayout() {
                 <Link
                   to={homePath}
                   onClick={() => setOpen(false)}
-                  className="w-full text-center rounded-xl bg-orange-600 px-4 py-2 text-sm font-semibold text-white"
+                  className="w-full text-center rounded-xl bg-blue-400 px-4 py-2 text-sm font-semibold text-white"
                 >
                   Open Portal
                 </Link>
@@ -92,7 +89,7 @@ export default function PublicLayout() {
                   <Link
                     to="/login?role=admin"
                     onClick={() => setOpen(false)}
-                    className="flex-1 text-center rounded-xl border border-orange-300 bg-white/70 px-3 py-2 text-xs font-semibold text-orange-700"
+                    className="flex-1 text-center rounded-xl border border-blue-200 bg-white/70 px-3 py-2 text-xs font-semibold text-slate-800"
                   >
                     Admin Login
                   </Link>
@@ -106,7 +103,7 @@ export default function PublicLayout() {
                   <Link
                     to="/signup"
                     onClick={() => setOpen(false)}
-                    className="flex-1 text-center rounded-xl bg-orange-600 px-3 py-2 text-xs font-semibold text-white"
+                    className="flex-1 text-center rounded-xl bg-blue-400 px-3 py-2 text-xs font-semibold text-white"
                   >
                     Sign up
                   </Link>
@@ -128,9 +125,9 @@ export default function PublicLayout() {
             — Freshers &amp; Campus Events Portal
           </div>
           <div className="flex flex-wrap items-center gap-5">
-            <Link to="/events" className="hover:text-orange-600">Events</Link>
-            <Link to="/verify" className="hover:text-orange-600">Certificate Verification</Link>
-            <a href="mailto:prerana@nxgenvarsity.in" className="hover:text-orange-600">
+            <Link to="/events" className="hover:text-slate-700">Events</Link>
+            <Link to="/verify" className="hover:text-slate-700">Certificate Verification</Link>
+            <a href="mailto:prerana@nxgenvarsity.in" className="hover:text-slate-700">
               prerana@nxgenvarsity.in
             </a>
           </div>

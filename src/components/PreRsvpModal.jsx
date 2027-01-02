@@ -59,7 +59,7 @@ export default function PreRsvpModal({ event, user, isFull, submitting, onClose,
         <div className="p-6 sm:p-8 max-h-[85vh] overflow-y-auto">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-orange-700">
+              <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-800">
                 <ClipboardList className="h-4 w-4" />
                 Pre-RSVP Registration Form
               </div>
@@ -89,7 +89,7 @@ export default function PreRsvpModal({ event, user, isFull, submitting, onClose,
                 href={GOOGLE_FORM_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-orange-700 hover:underline shrink-0"
+                className="inline-flex items-center gap-1 font-semibold text-slate-800 hover:underline shrink-0"
               >
                 Open Google Form
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -272,7 +272,7 @@ export default function PreRsvpModal({ event, user, isFull, submitting, onClose,
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-orange-600 to-rose-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-orange-500/25 hover:opacity-95 disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-br from-sky-400 via-blue-400 to-indigo-400 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-sky-400/25 hover:opacity-95 disabled:opacity-60"
               >
                 {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
                 {submitting

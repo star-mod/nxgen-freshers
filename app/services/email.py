@@ -72,6 +72,8 @@ def deliver_email(notification_id, recipient: str, subject: str, body: str, atta
 
 def queue_email(background_tasks, db, *, student_id, event_id, recipient: str, notification_type: str, subject: str, body: str, attachments=None):
     safe_body = re.sub(r"([?&]token=)[^&\s]+", r"\1[redacted]", body)
+    if notification_type == "account_verification":
+        safe_body = re.sub(r"(?i)(verification code is:\s*)\d{4}\b", r"\1[redacted]", safe_body)
     notification = Notification(student_id=student_id, event_id=event_id, type=notification_type, title=subject,
                                 message=safe_body, channel="email", delivery_status="pending")
     db.add(notification)

@@ -21,7 +21,7 @@ export default function EventCard({ event, registration }) {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent" />
         <div className="absolute left-3 top-3 flex flex-wrap gap-2">
-          <span className="rounded-full bg-white/85 backdrop-blur-md px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-orange-700 border border-white">
+          <span className="rounded-full bg-white/85 backdrop-blur-md px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-slate-800 border border-white">
             {event.category}
           </span>
           {registration && <StatusBadge status={registration.status} />}
@@ -42,7 +42,7 @@ export default function EventCard({ event, registration }) {
 
         <div className="mt-4 space-y-1.5 text-xs text-slate-700">
           <div className="flex items-center gap-2">
-            <Calendar className="h-3.5 w-3.5 text-orange-600 shrink-0" />
+            <Calendar className="h-3.5 w-3.5 text-slate-700 shrink-0" />
             <span>{formatDateTime(event.starts_at)}</span>
           </div>
           <div className="flex items-center gap-2">
@@ -59,7 +59,7 @@ export default function EventCard({ event, registration }) {
           <span className="text-[11px] font-medium text-slate-500">By {event.organizer}</span>
           <Link
             to={`/events/${event.id}`}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-orange-600 to-rose-500 px-3.5 py-1.5 text-xs font-semibold text-white shadow-md shadow-orange-500/20 hover:opacity-95 transition-opacity"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-br from-sky-400 via-blue-400 to-indigo-400 px-3.5 py-1.5 text-xs font-semibold text-white shadow-md shadow-sky-400/20 hover:opacity-95 transition-opacity"
           >
             {registration ? 'View Ticket / Details' : 'View & RSVP'}
             <ArrowRight className="h-3.5 w-3.5" />
